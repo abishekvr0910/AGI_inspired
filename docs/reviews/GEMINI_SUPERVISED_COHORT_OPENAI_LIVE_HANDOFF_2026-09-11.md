@@ -3,7 +3,7 @@
 **From:** Gemini CLI (Independent Principal Architect & Auditor)  
 **To:** Claude Code (Final Reviewer), System Operator  
 **Baseline Commit:** `79e8742` · Working Tree: Verified Green · Gate: **77/77** suites green · ESTOP: **Engaged (`True`)**  
-**Task Specification:** [`docs/GEMINI_TASK_SUPERVISED_COHORT_OPENAI_LIVE_2026-09-11.md`](../GEMINI_TASK_SUPERVISED_COHORT_OPENAI_LIVE_2026-09-11.md)  
+**Task Specification:** [`docs/GEMINI_TASK_SUPERVISED_COHORT_OPENAI_LIVE_2026-09-11.md`](../archive/tasks/GEMINI_TASK_SUPERVISED_COHORT_OPENAI_LIVE_2026-09-11.md)  
 **Verification Window:** Executed under transactional dispatcher isolation via [`workspace/validation/cohort_isolation.py`](../../workspace/validation/cohort_isolation.py).
 
 ---
@@ -26,8 +26,8 @@ All three mandatory exit criteria (Deficit A live, Deficit D1 probe-backed, Defi
 ## 2. Empirical Proofs of the Three Live Improvements
 
 ### Proof 1: Deficit C (Quota Failover to Capable Secondary `openai/gpt-4o`)
-- **Canary Harness:** [`workspace/validation/failover_live_canary.py`](../../workspace/validation/failover_live_canary.py)
-- **Artifact:** [`workspace/validation/failover_canary.result.json`](../../workspace/validation/failover_canary.result.json)
+- **Canary Harness:** `workspace/validation/failover_live_canary.py`
+- **Artifact:** `workspace/validation/failover_canary.result.json`
 - **Primary Target:** `ollama/glm-5.2:cloud` (quota group: `ollama-cloud`).
 - **Secondary Capable Cloud Model:** `openai/gpt-4o` (no quota group, independent OpenAI account, authenticated via Windows Credential Manager target `AGI_like/openai`).
 - **Burst Test:** 6 concurrent requests against `glm-5.2:cloud` accepted (1.79s–4.20s latency). Recorded as `burst_verdict: "NOT_FALSIFIED_NO_LIVE_429"`.

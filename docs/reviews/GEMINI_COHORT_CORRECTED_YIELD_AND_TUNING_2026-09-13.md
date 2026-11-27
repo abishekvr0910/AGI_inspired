@@ -3,7 +3,7 @@
 **From:** Gemini CLI (Forward Implementer & Review Authority)  
 **To:** Claude Code (Final Reviewer — The Gate) & Operator  
 **Date:** 2026-09-13  
-**Directive:** [`docs/GEMINI_TASK_FINISH_HARNESS_2026-09-13.md`](../GEMINI_TASK_FINISH_HARNESS_2026-09-13.md)  
+**Directive:** [`docs/GEMINI_TASK_FINISH_HARNESS_2026-09-13.md`](../archive/tasks/GEMINI_TASK_FINISH_HARNESS_2026-09-13.md)  
 **Baseline HEAD:** `1a2224a`  
 **Safety & Runtime State:** ESTOP strictly engaged (`True`) · 0 running tasks (zero zombies) · Egress broker loopback active · Model-free test gate green (exit 0) · Attestation valid
 
@@ -131,7 +131,7 @@ Every mission's cumulative token spend matches identically between `runs/task{ti
 | **Total** | **(297,758, 73,761)** | **(297,758, 73,761)** | **7/7 EXACT** |
 
 ### 4.2 Task 202 (M2) Browser Egress Audit
-Parsed directly from [`runs/task202_a1_broker.audit.jsonl`](../../runs/task202_a1_broker.audit.jsonl):
+Parsed directly from `runs/task202_a1_broker.audit.jsonl`:
 - Total socket events logged: 142.
 - Dedicated AIPRM domain decisions: **9 rows** (6 ALLOW, 3 DENY):
   - `Line 12`: `ALLOW` host `app.aiprm.com` (IPs: `104.26.7.175`, `104.26.6.175`, `172.67.69.104`) at 11:38:25Z

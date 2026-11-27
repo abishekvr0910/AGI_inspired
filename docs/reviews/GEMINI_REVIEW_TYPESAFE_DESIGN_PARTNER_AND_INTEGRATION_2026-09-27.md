@@ -2,7 +2,7 @@
 
 **Reviewer:** Gemini CLI / Google DeepMind Agentic Assistant (Independent Principal Architect)  
 **Date:** 2026-09-27  
-**Task Directive:** [`docs/GEMINI_TASK_TYPESAFE_DESIGN_PARTNER_AND_INTEGRATION_2026-09-26.md`](file:///S:/AGI_like/docs/GEMINI_TASK_TYPESAFE_DESIGN_PARTNER_AND_INTEGRATION_2026-09-26.md)  
+**Task Directive:** `docs/GEMINI_TASK_TYPESAFE_DESIGN_PARTNER_AND_INTEGRATION_2026-09-26.md`  
 **Branch:** `product/v1-completion-2026-09-15` (16 commits ahead of origin, zero push per Rule 28)  
 **Integrity Gate:** Model-free gate expanded with `test_typed_decisions` (99/99 suites green)  
 **Safety Invariants:** ESTOP engaged (`True`) | Batch lock free | Zero running/leased tasks | Zero push per Rule 28 | Zero live API calls / zero token spend  
@@ -103,7 +103,7 @@ This section supersedes prior statements that live HTTP transport was not implem
 ## 4. Operator Action Items
 
 The guarded client and offline verification are complete. Any live test still requires explicit operator action:
-1. Review [`workspace/typesafe/OPERATOR_ACTION_REQUIRED.md`](../../workspace/typesafe/OPERATOR_ACTION_REQUIRED.md) and the current egress policy; the TypeSafe API host is not presently allowlisted.
+1. Review `workspace/typesafe/OPERATOR_ACTION_REQUIRED.md` and the current egress policy; the TypeSafe API host is not presently allowlisted.
 2. Request early access and review/dispatch any outreach manually; autonomous agents must not contact TypeSafe or fill forms.
 3. If a credential is issued, store it manually in Windows Credential Manager as target `AGI_like/typesafe`; `orchestrator/secrets.py` is read-only.
 4. Separately authorize any egress allowlist and signed-boundary change, review the filtered request payload, then open a bounded ESTOP window only if approved.

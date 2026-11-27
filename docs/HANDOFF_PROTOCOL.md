@@ -87,10 +87,10 @@ Every agent must produce or update a handoff document conforming to the followin
 ## 3. Mandatory Checkpoints for Resuming Agents
 
 When resuming, any agent must follow this exact 6-step sequence:
-1. Read universal entry point [`AGENTS.md`](file:///S:/AGI_like/AGENTS.md).
-2. Read the Compact Brief [`.harness/continuity/current.json`](file:///S:/AGI_like/.harness/continuity/current.json).
-3. Check [`docs/ACTIVE_WORK.json`](file:///S:/AGI_like/docs/ACTIVE_WORK.json) to verify write ownership.
-4. Read [`docs/CURRENT_STATE.md`](file:///S:/AGI_like/docs/CURRENT_STATE.md).
+1. Read universal entry point [`AGENTS.md`](../AGENTS.md).
+2. Read the Compact Brief [`.harness/continuity/current.json`](../.harness/continuity/current.json).
+3. Check [`docs/ACTIVE_WORK.json`](ACTIVE_WORK.json) to verify write ownership.
+4. Read [`docs/CURRENT_STATE.md`](CURRENT_STATE.md).
 5. Read the latest relevant handoff in `docs/`.
 6. Run `python orchestrator/continuity.py recover` and `python tests/run_all.py`.
 

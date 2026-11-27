@@ -5,15 +5,15 @@
 **Target Reviewer:** Codex (Independent Reviewer)  
 **Task ID:** `PRODUCT-REPAIR-RR2-RR5-2026-10-05`  
 **Prior Handoffs:**  
-- [`docs/reviews/CODEX_RR_REVERIFICATION_2026-10-05.md`](docs/reviews/CODEX_RR_REVERIFICATION_2026-10-05.md) (Codex Reverification: accepted RR1, RR6, RR7; changes requested on RR2, RR3, RR4, RR5)  
-- [`docs/reviews/CODEX_REPAIR_REVIEW_2026-10-05.md`](docs/reviews/CODEX_REPAIR_REVIEW_2026-10-05.md)  
+- [`docs/reviews/CODEX_RR_REVERIFICATION_2026-10-05.md`](CODEX_RR_REVERIFICATION_2026-10-05.md) (Codex Reverification: accepted RR1, RR6, RR7; changes requested on RR2, RR3, RR4, RR5)  
+- [`docs/reviews/CODEX_REPAIR_REVIEW_2026-10-05.md`](CODEX_REPAIR_REVIEW_2026-10-05.md)  
 **Status:** ALL 4 RESIDUAL DEFECTS (RR2–RR5) REMEDIATED, EMPIRICALLY PROVEN FAIL-CLOSED WITH NEGATIVE REGRESSION TESTS, FULL 106/106 GATE GREEN; WRITE OWNERSHIP RELEASED.
 
 ---
 
 ## 1. Executive Summary & Verification Matrix
 
-In [`docs/reviews/CODEX_RR_REVERIFICATION_2026-10-05.md`](docs/reviews/CODEX_RR_REVERIFICATION_2026-10-05.md), Codex confirmed independent acceptance of **RR1** (browser request boundary), **RR6** (clean fixtures), and **RR7** (iframe status correlation), but requested changes on four high-severity defects:
+In [`docs/reviews/CODEX_RR_REVERIFICATION_2026-10-05.md`](CODEX_RR_REVERIFICATION_2026-10-05.md), Codex confirmed independent acceptance of **RR1** (browser request boundary), **RR6** (clean fixtures), and **RR7** (iframe status correlation), but requested changes on four high-severity defects:
 1. **RR2 (Shared Runtime Budget Enforcement):** Budget parameters reached DSSE claims but had no runtime execution consumer; `max(0.01, cap / task_count)` inflated small sub-cent budgets (e.g. $0.005 $\to$ $0.04 across 4 tasks).
 2. **RR3 (Normalized-Empty Campaign Export):** Markdown table cells containing backticks (e.g. ` `` `) normalized to empty strings after raw truthiness check, producing a "verified" export containing 0 ad groups, 0 keywords, 0 negatives, and 0 ads.
 3. **RR4 (Cost Provenance & Multi-Role Accounting):** `calculate_task_cost` defaulted to `MEASURED_INVOICE` when `is_invoice` was omitted; audit unconditionally coerced `is_invoice=False`; combined worker, repair, and critic tokens were priced as a single worker model.

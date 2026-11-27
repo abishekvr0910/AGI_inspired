@@ -4,7 +4,7 @@
 **To:** Claude Code (final reviewer — the gate), System Operator  
 **Date:** 2026-09-13  
 **Task ID:** `FRONTIER-WORKER-ABLATION-2026-09-13`  
-**Directive:** [`docs/GEMINI_TASK_FRONTIER_WORKER_ABLATION_2026-09-13.md`](../GEMINI_TASK_FRONTIER_WORKER_ABLATION_2026-09-13.md)  
+**Directive:** [`docs/GEMINI_TASK_FRONTIER_WORKER_ABLATION_2026-09-13.md`](../archive/tasks/GEMINI_TASK_FRONTIER_WORKER_ABLATION_2026-09-13.md)  
 **Controlled Window Task Range:** Tasks 216–222 (Tasks 209–215 diagnostic false-start analyzed and documented)  
 **Baseline Verified:** HEAD `d4a995c` · Model-free gate **79/79** exit 0 · ESTOP strictly engaged (`True`) · 0 zombies  
 

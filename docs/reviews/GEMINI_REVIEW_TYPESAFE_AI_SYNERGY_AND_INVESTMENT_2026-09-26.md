@@ -31,7 +31,7 @@ Every claim made in this dossier is verified against empirical test outputs, fil
 ## 2. Empirical Verification of Newly Landed Code
 
 ### A. Lead Generation Evaluator (`scripts/evaluate_leads_typesafe.py`)
-* **File Location:** [`scripts/evaluate_leads_typesafe.py`](file:///S:/AGI_like/scripts/evaluate_leads_typesafe.py)
+* **File Location:** [`scripts/evaluate_leads_typesafe.py`](../../scripts/evaluate_leads_typesafe.py)
 * **Lines of Code:** 242 lines
 * **SHA256:** Verified on disk.
 * **Mechanism:**
@@ -39,13 +39,13 @@ Every claim made in this dossier is verified against empirical test outputs, fil
      * `Score`: ICP Fit Score (0–100 rubric evaluating LTV, role authority, and ad waste).
      * `Choice`: Primary negative keyword waste vector classification.
      * `Noul`: High-ticket commercial purchasing threshold (TypeSafe's Boolean primitive).
-  2. Enforces [`orchestrator/evidence_gate.py`](file:///S:/AGI_like/orchestrator/evidence_gate.py):
+  2. Enforces [`orchestrator/evidence_gate.py`](../../orchestrator/evidence_gate.py):
      * Accepts an injectable `gate: EvidenceGate | None` parameter for 100% hermetic isolation.
      * Inspects prospect status via `gate.can_export_prospect(client_slug)`.
-     * Verified output: All 8 sample prospects in [`workspace/PROSPECT_TRACKER.csv`](file:///S:/AGI_like/workspace/PROSPECT_TRACKER.csv) are flagged as `sample` and assigned `routing_action = "EVIDENCE_HOLD"`. Zero unauthorized export possible.
+     * Verified output: All 8 sample prospects in `workspace/PROSPECT_TRACKER.csv` are flagged as `sample` and assigned `routing_action = "EVIDENCE_HOLD"`. Zero unauthorized export possible.
 
 ### B. Hermetic Unit Test Suite (`tests/test_typesafe_evaluator.py`)
-* **File Location:** [`tests/test_typesafe_evaluator.py`](file:///S:/AGI_like/tests/test_typesafe_evaluator.py)
+* **File Location:** [`tests/test_typesafe_evaluator.py`](../../tests/test_typesafe_evaluator.py)
 * **Execution Evidence:**
   ```text
   python tests/test_typesafe_evaluator.py
@@ -127,19 +127,19 @@ Direct SQLite query execution against `ledger/ledger.db` yielded the following a
 
 The following verified artifacts are completed and available in the workspace:
 
-1. **Strategic Offering Memorandum:** [`workspace/INVESTOR_AND_TYPESAFE_OFFERING_MEMORANDUM.md`](file:///S:/AGI_like/workspace/INVESTOR_AND_TYPESAFE_OFFERING_MEMORANDUM.md)
+1. **Strategic Offering Memorandum:** `workspace/INVESTOR_AND_TYPESAFE_OFFERING_MEMORANDUM.md`
    * Full IP audit of the 6 proprietary pillars.
    * Ground truth ledger stats.
    * 3 monetization / venture capital / partnership paths.
-2. **Founder Partnership Dossier:** [`workspace/TYPESAFE_AI_PARTNERSHIP_DOSSIER.md`](file:///S:/AGI_like/workspace/TYPESAFE_AI_PARTNERSHIP_DOSSIER.md)
+2. **Founder Partnership Dossier:** `workspace/TYPESAFE_AI_PARTNERSHIP_DOSSIER.md`
    * System 1 + System 2 cognitive architecture diagrams.
    * Integration architecture aligned with vendor-published workflow metrics (193.6x faster, 444.6x cheaper per TypeSafe published evaluation).
    * Verified contact points: `@CompleteSkeptic` on X and LinkedIn.
    * Turnkey outreach copy ready for operator deployment.
 3. **Lead Evaluation Dataset & Summary:**
-   * [`workspace/TYPESAFE_LEAD_EVALUATION.json`](file:///S:/AGI_like/workspace/TYPESAFE_LEAD_EVALUATION.json)
-   * [`workspace/TYPESAFE_LEAD_EVALUATION.md`](file:///S:/AGI_like/workspace/TYPESAFE_LEAD_EVALUATION.md)
-4. **Canonical Cross-Agent Handoff:** [`docs/CODEX_HANDOFF_2026-09-26_TYPESAFE_AI_AND_INVESTMENT.md`](file:///S:/AGI_like/docs/CODEX_HANDOFF_2026-09-26_TYPESAFE_AI_AND_INVESTMENT.md)
+   * `workspace/TYPESAFE_LEAD_EVALUATION.json`
+   * `workspace/TYPESAFE_LEAD_EVALUATION.md`
+4. **Canonical Cross-Agent Handoff:** `docs/CODEX_HANDOFF_2026-09-26_TYPESAFE_AI_AND_INVESTMENT.md`
 
 ---
 

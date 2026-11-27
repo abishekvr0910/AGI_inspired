@@ -13,7 +13,7 @@
 
 ## 1. Context & Problem Addressed
 
-Prior to this fix, `audit_state()` in [`orchestrator/audit_replication.py`](../orchestrator/audit_replication.py) checked the on-disk existence and SHA-256 digest only for the latest checkpoint (`latest_checkpoint`).
+Prior to this fix, `audit_state()` in [`orchestrator/audit_replication.py`](../../../orchestrator/audit_replication.py) checked the on-disk existence and SHA-256 digest only for the latest checkpoint (`latest_checkpoint`).
 
 * **Vulnerability Proven:** If an older historical replica file in the UNC store was corrupted or deleted while the newest replica and checkpoint record remained intact, `audit_state()` returned `ok: True`. Furthermore, `replicate_trajectory()` would append new valid checkpoints on top of a corrupted historical replica store without failing closed.
 
@@ -66,8 +66,8 @@ Prior to this fix, `audit_state()` in [`orchestrator/audit_replication.py`](../o
 You may pick up from any of the following open architectural and operational items:
 
 1. **Cross-Writer Audit Serialization:**
-   * Add file-locking or atomic cross-process serialization to `_append_checkpoint` in [`orchestrator/audit_replication.py`](../orchestrator/audit_replication.py) to prevent race conditions during multi-process batch runs against a shared UNC share.
+   * Add file-locking or atomic cross-process serialization to `_append_checkpoint` in [`orchestrator/audit_replication.py`](../../../orchestrator/audit_replication.py) to prevent race conditions during multi-process batch runs against a shared UNC share.
 2. **Host Deployment Scripting / Runbook Automation:**
-   * Assist the operator with automated provisioning helpers for the host-level Windows Firewall (WFP) / AppContainer egress rule and UNC share provisioning per [`docs/EGRESS_AND_AUDIT_DEPLOYMENT_RUNBOOK_2026-09-04.md`](EGRESS_AND_AUDIT_DEPLOYMENT_RUNBOOK_2026-09-04.md).
+   * Assist the operator with automated provisioning helpers for the host-level Windows Firewall (WFP) / AppContainer egress rule and UNC share provisioning per [`docs/EGRESS_AND_AUDIT_DEPLOYMENT_RUNBOOK_2026-09-04.md`](../../EGRESS_AND_AUDIT_DEPLOYMENT_RUNBOOK_2026-09-04.md).
 3. **Database Concurrency Hardening (WAL Mode):**
    * Configure SQLite Write-Ahead Logging (`PRAGMA journal_mode=WAL;`) and a busy timeout (`PRAGMA busy_timeout=5000;`) in `orchestrator/ledger.py` and `prediction_machine/` to eliminate database locked exceptions during concurrent agent operations.

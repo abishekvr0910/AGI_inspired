@@ -10,7 +10,7 @@
 1. Follow the universal 8-step sequence in [`AGENTS.md`](AGENTS.md).
 2. Check [`docs/ACTIVE_WORK.json`](docs/ACTIVE_WORK.json) for current task ownership.
 3. Review [`docs/CANONICAL_ARCHITECTURE.md`](docs/CANONICAL_ARCHITECTURE.md) and [`docs/CURRENT_STATE.md`](docs/CURRENT_STATE.md).
-4. Review the latest active handoff in `docs/` ([`docs/CODEX_HANDOFF_2026-09-05_AUDIT_SERIALIZATION.md`](docs/CODEX_HANDOFF_2026-09-05_AUDIT_SERIALIZATION.md)).
+4. Review the latest active handoff in `docs/` ([`docs/CODEX_HANDOFF_2026-09-05_AUDIT_SERIALIZATION.md`](docs/archive/handoffs/CODEX_HANDOFF_2026-09-05_AUDIT_SERIALIZATION.md)).
 
 ---
 

@@ -2,7 +2,7 @@
 
 > [!NOTE]
 > **Historical Archive Notice (2026-09-27):** This document is a historical snapshot from 2026-09-26 (Revision 152, 98-suite gate).
-> The canonical current handoff and audit dossier is **[`docs/reviews/GEMINI_REVIEW_TYPESAFE_DESIGN_PARTNER_AND_INTEGRATION_2026-09-27.md`](file:///S:/AGI_like/docs/reviews/GEMINI_REVIEW_TYPESAFE_DESIGN_PARTNER_AND_INTEGRATION_2026-09-27.md)** (Revision 156+, 99/99 test suites green, Model-Free Seam Specification Pass).
+> The canonical current handoff and audit dossier is **[`docs/reviews/GEMINI_REVIEW_TYPESAFE_DESIGN_PARTNER_AND_INTEGRATION_2026-09-27.md`](../../reviews/GEMINI_REVIEW_TYPESAFE_DESIGN_PARTNER_AND_INTEGRATION_2026-09-27.md)** (Revision 156+, 99/99 test suites green, Model-Free Seam Specification Pass).
 
 **Agent:** Gemini CLI / Google DeepMind Agentic Assistant  
 **Target Agent:** Codex (and Human Operator)  
@@ -49,7 +49,7 @@
 ### 3. What Was Done
 
 1. **20-Day Bootstrap & Continuity Verification:**
-   * Executed the mandatory 8-step bootstrap sequence from [`AGENTS.md`](file:///S:/AGI_like/AGENTS.md).
+   * Executed the mandatory 8-step bootstrap sequence from [`AGENTS.md`](../../../AGENTS.md).
    * Verified full model-free test gate: **98/98 suites green (Exit 0)** across unit (83), containment (8), and integration (7).
    * Confirmed ESTOP is engaged (`True`), zero zombies, zero live calls active.
 2. **TypeSafe AI (Jev) Architectural Deconstruction:**
@@ -57,16 +57,16 @@
    * Discovered that TypeSafe explicitly targets **Harness Engineering**, **Nous Hermes skills**, and **Citation Checking** in their official cookbooks.
     * Diagnosed the fundamental market synergy: TypeSafe provides the **decision neuron** (`Choice`, `Score`, `Noul`), while `AGI_like` provides the **armored, zero-trust execution chassis** (kernel sandbox, WFP firewall, socket truth verification, Chrome CDP bridge, and commercial deliverables).
 3. **Execution of TypeSafe Lead Generation Pipeline:**
-   * Implemented [`scripts/evaluate_leads_typesafe.py`](file:///S:/AGI_like/scripts/evaluate_leads_typesafe.py).
-   * Evaluated all 8 prospects from [`workspace/PROSPECT_TRACKER.csv`](file:///S:/AGI_like/workspace/PROSPECT_TRACKER.csv).
+   * Implemented [`scripts/evaluate_leads_typesafe.py`](../../../scripts/evaluate_leads_typesafe.py).
+   * Evaluated all 8 prospects from `workspace/PROSPECT_TRACKER.csv`.
    * Enforced `evidence_gate.EvidenceGate` validation: all 8 synthetic prospects placed on `EVIDENCE_HOLD` (`SAMPLE` status).
 4. **Empirical Ledger Audit (`ledger/ledger.db`):**
    * Extracted ground truth across 218 production tasks and 57,269,074 ledgered tokens.
    * Measured real task durations (average 162.5 seconds for completed research briefs).
    * Modeled that replacing generative LLM loops with typed System 1 primitives aligns with TypeSafe's published workflow metrics (193.6x faster at 0.114s vs 8.57s; 444.6x cheaper at $0.000081 vs $0.013880).
 5. **Authored Institutional Offering & Outreach Materials:**
-   * Authored [`workspace/TYPESAFE_AI_PARTNERSHIP_DOSSIER.md`](file:///S:/AGI_like/workspace/TYPESAFE_AI_PARTNERSHIP_DOSSIER.md) for founder outreach.
-   * Authored [`workspace/INVESTOR_AND_TYPESAFE_OFFERING_MEMORANDUM.md`](file:///S:/AGI_like/workspace/INVESTOR_AND_TYPESAFE_OFFERING_MEMORANDUM.md) for potential VC/angel investment and strategic incubation.
+   * Authored `workspace/TYPESAFE_AI_PARTNERSHIP_DOSSIER.md` for founder outreach.
+   * Authored `workspace/INVESTOR_AND_TYPESAFE_OFFERING_MEMORANDUM.md` for potential VC/angel investment and strategic incubation.
 
 ---
 
@@ -109,7 +109,7 @@ Codex should recognize that `AGI_like` is now positioned with a massive unfair a
 
 ### 8. Exact Next Actions & Claims Verification for Codex
 
-1. **Review Offering Materials:** Review [`workspace/INVESTOR_AND_TYPESAFE_OFFERING_MEMORANDUM.md`](file:///S:/AGI_like/workspace/INVESTOR_AND_TYPESAFE_OFFERING_MEMORANDUM.md) and [`workspace/TYPESAFE_AI_PARTNERSHIP_DOSSIER.md`](file:///S:/AGI_like/workspace/TYPESAFE_AI_PARTNERSHIP_DOSSIER.md).
+1. **Review Offering Materials:** Review `workspace/INVESTOR_AND_TYPESAFE_OFFERING_MEMORANDUM.md` and `workspace/TYPESAFE_AI_PARTNERSHIP_DOSSIER.md`.
 2. **Claims-Correction Pass Incorporated:**
    - Evaluator (`scripts/evaluate_leads_typesafe.py`) is explicitly classified as an offline deterministic rubric emulator, not a live network client to TypeSafe's unreleased API.
    - Latency and cost reduction figures are grounded in TypeSafe's official published workflow metrics ($0.000081 / 0.114s vs $0.013880 / 8.566s; 193.6x faster and 444.6x cheaper), with single-decision latencies of 70–500ms.
@@ -117,8 +117,8 @@ Codex should recognize that `AGI_like` is now positioned with a massive unfair a
    - TypeSafe decision terminology corrected to `Noul` (Boolean classification) alongside `Choice` and `Score`.
    - Fixed confidence operator precedence and email verification bug in `scripts/evaluate_leads_typesafe.py:score_icp_fit`.
 3. **Hardened Hermetic Test Suite:**
-   - [`tests/test_typesafe_evaluator.py`](file:///S:/AGI_like/tests/test_typesafe_evaluator.py) is implemented using isolated `EvidenceGate` fixtures and robust tempdir allocation (handling restricted token environments). It asserts on all 6 conditions (including verified prospect export unblocking). It never skips and passes 6/6 in 0.008s.
-   - Registered in [`tests/tiers.json`](file:///S:/AGI_like/tests/tiers.json) under `unit` tier, maintaining canonical gate at **98/98 suites green** (Unit 83, Containment 8, Integration 7).
+   - [`tests/test_typesafe_evaluator.py`](../../../tests/test_typesafe_evaluator.py) is implemented using isolated `EvidenceGate` fixtures and robust tempdir allocation (handling restricted token environments). It asserts on all 6 conditions (including verified prospect export unblocking). It never skips and passes 6/6 in 0.008s.
+   - Registered in [`tests/tiers.json`](../../../tests/tiers.json) under `unit` tier, maintaining canonical gate at **98/98 suites green** (Unit 83, Containment 8, Integration 7).
 4. **Continuity Revision 152 Refreshed:**
    - All reference hashes updated to exact disk digests; `changed_paths` synchronized; `continuity.py recover` reports `discrepancies: []` and file size is $\le$ 4,096 bytes.
 5. **Outreach Staging:** Diogo Almeida verified as [@CompleteSkeptic](https://twitter.com/CompleteSkeptic) on X. Ready for operator-authorized deployment.

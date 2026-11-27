@@ -11,11 +11,11 @@
 
 ## Executive Verdict: LIVE BROWSER EGRESS VERIFIED · TRIGGER FIX PROVEN ON LIVE SOCKET EXCEPTION · ZERO ZOMBIES
 
-Under operator authorization, the harness transitioned from the build phase into the venture execution phase per [`docs/GEMINI_VENTURE_LAUNCH_HANDOFF_2026-09-12.md`](file:///S:/AGI_like/docs/GEMINI_VENTURE_LAUNCH_HANDOFF_2026-09-12.md). Mission M2 (AIPRM Pricing) was dispatched live under a controlled transactional isolation window (`python workspace/validation/run_cohort.py --controlled-window --only M2`), executing as **Task 185**.
+Under operator authorization, the harness transitioned from the build phase into the venture execution phase per `docs/GEMINI_VENTURE_LAUNCH_HANDOFF_2026-09-12.md`. Mission M2 (AIPRM Pricing) was dispatched live under a controlled transactional isolation window (`python workspace/validation/run_cohort.py --controlled-window --only M2`), executing as **Task 185**.
 
 The run empirically established two major ground truths:
-1. **Live Browser Egress & Interception Confirmed**: Host Chrome headless daemon launched with `--proxy-server=http://127.0.0.1:8787` intercepted and logged **94 total broker rows** in [`runs/task185_a1_broker.audit.jsonl`](file:///S:/AGI_like/runs/task185_a1_broker.audit.jsonl), including **6 AIPRM domain rows** (4 ALLOWED for `app.aiprm.com`, 2 DENIED for `log02.aiprm.com`). Bug #1 is re-confirmed closed on live non-cohort web traffic.
-2. **Infrastructure Trigger Fix Empirically Proven on Live Exception**: During critic evaluation, the local Ollama daemon connection failed (`[WinError 10061] No connection could be made because the target machine actively refused it`). Unlike Task 184 (which crashed with an unhandled `ValueError` because `model_infrastructure_failure` was undeclared), `integrity.escalate` cleanly recognized `[model_infrastructure_failure]`, logged to [`workspace/ESCALATIONS.md`](file:///S:/AGI_like/workspace/ESCALATIONS.md), recorded terminal status `status='infra_failed'` in [`ledger/ledger.db`](file:///S:/AGI_like/ledger/ledger.db) with exact measured token spend (`tokens_in=43771, tokens_out=11813`), and exited cleanly. **Zero zombie tasks were created.**
+1. **Live Browser Egress & Interception Confirmed**: Host Chrome headless daemon launched with `--proxy-server=http://127.0.0.1:8787` intercepted and logged **94 total broker rows** in `runs/task185_a1_broker.audit.jsonl`, including **6 AIPRM domain rows** (4 ALLOWED for `app.aiprm.com`, 2 DENIED for `log02.aiprm.com`). Bug #1 is re-confirmed closed on live non-cohort web traffic.
+2. **Infrastructure Trigger Fix Empirically Proven on Live Exception**: During critic evaluation, the local Ollama daemon connection failed (`[WinError 10061] No connection could be made because the target machine actively refused it`). Unlike Task 184 (which crashed with an unhandled `ValueError` because `model_infrastructure_failure` was undeclared), `integrity.escalate` cleanly recognized `[model_infrastructure_failure]`, logged to `workspace/ESCALATIONS.md`, recorded terminal status `status='infra_failed'` in `ledger/ledger.db` with exact measured token spend (`tokens_in=43771, tokens_out=11813`), and exited cleanly. **Zero zombie tasks were created.**
 
 ---
 
@@ -35,7 +35,7 @@ The run empirically established two major ground truths:
 
 In compliance with the *parse-don't-trust* standing rule, all conclusions are derived from direct parsing of raw artifacts on disk:
 
-### A. Egress Broker Audit Log ([`runs/task185_a1_broker.audit.jsonl`](file:///S:/AGI_like/runs/task185_a1_broker.audit.jsonl))
+### A. Egress Broker Audit Log (`runs/task185_a1_broker.audit.jsonl`)
 - **Total rows recorded:** 94.
 - **AIPRM target rows:** 6.
 - **Row breakdown:**
@@ -49,26 +49,26 @@ In compliance with the *parse-don't-trust* standing rule, all conclusions are de
   ```
   - **Verdict:** Proves that Chrome traffic is strictly forced through the loopback egress broker. Allowlisted host `app.aiprm.com` is permitted; non-allowlisted tracking subdomain `log02.aiprm.com` is fail-closed denied with `reason: "host_not_allowlisted"`.
 
-### B. Citation Verification Evidence ([`runs/task185_a1_citation_evidence.json`](file:///S:/AGI_like/runs/task185_a1_citation_evidence.json))
+### B. Citation Verification Evidence (`runs/task185_a1_citation_evidence.json`)
 - **Citations checked:** 2.
 - **Classification:** 2 OK (`https://app.aiprm.com/pricing?lang=en` and `https://www.aiprm.com/`).
 - **Dead:** 0, **Policy Denied:** 0, **Unreachable:** 0.
 - **Literal check:** 2/2 literals verified on page content.
 
-### C. Token Accounting & Aggregate Spend ([`runs/task185_mission.usage.json`](file:///S:/AGI_like/runs/task185_mission.usage.json))
+### C. Token Accounting & Aggregate Spend (`runs/task185_mission.usage.json`)
 - **Worker + Repair dispatches aggregate:**
   - `input_tokens`: 43,771
   - `output_tokens`: 11,813
   - `total_tokens`: 55,584
   - `api_calls`: 12 total calls (11 research/finalization, 1 critic call attempt).
 
-### D. Escalation Log ([`workspace/ESCALATIONS.md`](file:///S:/AGI_like/workspace/ESCALATIONS.md#L997))
+### D. Escalation Log (`workspace/ESCALATIONS.md`)
 - Logged entry at line 997:
   ```markdown
   - 2026-09-12T22:11:40 — [model_infrastructure_failure] task 185: critic infrastructure unavailable -- critic model call failed ([WinError 10061] No connection could be made because the target machine actively refused it)
   ```
 
-### E. Database Ledger Ground Truth ([`ledger/ledger.db`](file:///S:/AGI_like/ledger/ledger.db))
+### E. Database Ledger Ground Truth (`ledger/ledger.db`)
 - Queried: `SELECT task_id, status, critic_verdict, tokens_in, tokens_out FROM tasks WHERE task_id=185`:
   - `task_id`: 185
   - `status`: `infra_failed`

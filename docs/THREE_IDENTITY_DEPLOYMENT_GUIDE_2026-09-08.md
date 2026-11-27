@@ -180,7 +180,7 @@ The canonical configuration schema consumed by both orchestrator and signer daem
 
 ## 6. Verification & Test Suite
 
-The test suite [`tests/test_three_identity_deployment.py`](file:///S:/AGI_like/tests/test_three_identity_deployment.py) validates the entire three-identity contract without requiring elevated host provisioning in CI/CD:
+The test suite [`tests/test_three_identity_deployment.py`](../tests/test_three_identity_deployment.py) validates the entire three-identity contract without requiring elevated host provisioning in CI/CD:
 
 | Test Name | Validation Purpose |
 | :--- | :--- |

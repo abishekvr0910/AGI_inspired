@@ -3,7 +3,7 @@
 **To:** Claude Code (final reviewer / the gate)  
 **From:** Gemini CLI (forward implementer)  
 **Date:** 2026-09-17  
-**Directive:** [`docs/GEMINI_TASK_DISTRIBUTION_ENGINE_PHASE1_1B_2026-09-17.md`](file:///S:/AGI_like/docs/GEMINI_TASK_DISTRIBUTION_ENGINE_PHASE1_1B_2026-09-17.md)  
+**Directive:** `docs/GEMINI_TASK_DISTRIBUTION_ENGINE_PHASE1_1B_2026-09-17.md`  
 **Branch:** `product/v1-completion-2026-09-15`  
 **Gate Status:** **92/92 suites green** (unit: 77, containment: 8, integration: 7; exit code 0)  
 **Safety & Invariant Status:**
@@ -18,7 +18,7 @@
 
 ## 1. Part A: Cleanups on Shared Path (Verified Prior to Part B)
 
-### 1.1 A1: Collapse `workspace_confinement_check` Signature ([`orchestrator/integrity.py`](file:///S:/AGI_like/orchestrator/integrity.py))
+### 1.1 A1: Collapse `workspace_confinement_check` Signature ([`orchestrator/integrity.py`](../../orchestrator/integrity.py))
 - Collapsed signature to the clean keyword-only contract:
   ```python
   def workspace_confinement_check(
@@ -32,7 +32,7 @@
 - **Deleted Dead Heuristic Shuffler:** Removed the unreachable `arg1`/`arg2` inspection block that previously guessed parameter assignments based on string contents (`" "` or `"task"`).
 - Sole caller `WorkspaceConfinementGuard.__exit__` (`integrity.py:919`) already passes `context=self.context, client_id=self.client_id`, perfectly conforming to this signature.
 
-### 1.2 A2: Remove Spec-Text Regex Fallback ([`orchestrator/task_runner.py`](file:///S:/AGI_like/orchestrator/task_runner.py))
+### 1.2 A2: Remove Spec-Text Regex Fallback ([`orchestrator/task_runner.py`](../../orchestrator/task_runner.py))
 - Removed the regex scrape `re.search(r'client_id[:=]\s*["\']?([a-zA-Z0-9_\-]+)["\']?', row["spec"])` from `_run_research_task`.
 - Resolution order now strictly relies on:
   1. `row.get("client_id")`
@@ -51,9 +51,9 @@ Before implementing any of Part B, both `test_distribution_keyword_research` and
 
 ## 2. Part B: The 4 Research Templates
 
-All 4 templates are pure functions `(client_profile, seed_input) -> (spec, pass_criteria)` exported from [`orchestrator/research_templates/__init__.py`](file:///S:/AGI_like/orchestrator/research_templates/__init__.py). They reuse and arm the existing [`deliverable_preflight.py`](file:///S:/AGI_like/orchestrator/deliverable_preflight.py) gate without constructing any parallel citation subsystem:
+All 4 templates are pure functions `(client_profile, seed_input) -> (spec, pass_criteria)` exported from [`orchestrator/research_templates/__init__.py`](../../orchestrator/research_templates/__init__.py). They reuse and arm the existing [`deliverable_preflight.py`](../../orchestrator/deliverable_preflight.py) gate without constructing any parallel citation subsystem:
 
-### 2.1 Template 2: `competitive_serp` ([`orchestrator/research_templates/competitive_serp.py`](file:///S:/AGI_like/orchestrator/research_templates/competitive_serp.py))
+### 2.1 Template 2: `competitive_serp` ([`orchestrator/research_templates/competitive_serp.py`](../../orchestrator/research_templates/competitive_serp.py))
 - **Function:** `generate_competitive_serp_task(client_profile, seed_input=None)`
 - **Surface:** Ads + SEO.
 - **Spec:** Analyzes target keyword SERP, identifying organic rankers, their visible ad angles, content gaps, and opportunities for the client.
@@ -66,7 +66,7 @@ All 4 templates are pure functions `(client_profile, seed_input) -> (spec, pass_
   - Mandatory `"not publicly disclosed"` for unavailable data points.
   - Exclusion of client `forbidden_claims`.
 
-### 2.2 Template 3: `ad_copy_variants` ([`orchestrator/research_templates/ad_copy_variants.py`](file:///S:/AGI_like/orchestrator/research_templates/ad_copy_variants.py))
+### 2.2 Template 3: `ad_copy_variants` ([`orchestrator/research_templates/ad_copy_variants.py`](../../orchestrator/research_templates/ad_copy_variants.py))
 - **Function:** `generate_ad_copy_variants_task(client_profile, seed_input=None)`
 - **Surface:** Ads (Primary).
 - **Spec:** Generates grounded ad-copy variants across formats (RSA headlines/descriptions, Expanded Text, PMax short/long headlines and descriptions).
@@ -85,7 +85,7 @@ All 4 templates are pure functions `(client_profile, seed_input) -> (spec, pass_
   - Mandatory `"not publicly disclosed"` for unavailable metrics.
   - Exclusion of client `forbidden_claims`.
 
-### 2.3 Template 4: `seo_content_brief` ([`orchestrator/research_templates/seo_content_brief.py`](file:///S:/AGI_like/orchestrator/research_templates/seo_content_brief.py))
+### 2.3 Template 4: `seo_content_brief` ([`orchestrator/research_templates/seo_content_brief.py`](../../orchestrator/research_templates/seo_content_brief.py))
 - **Function:** `generate_seo_content_brief_task(client_profile, seed_input=None)`
 - **Surface:** SEO (Primary).
 - **Spec:** Produces comprehensive content brief with H1/H2/H3 outline, required topical entities, internal link suggestions, and justified word-count band.
@@ -99,7 +99,7 @@ All 4 templates are pure functions `(client_profile, seed_input) -> (spec, pass_
   - Mandatory `"not publicly disclosed"` for unverified search volume metrics.
   - Exclusion of client `forbidden_claims`.
 
-### 2.4 Template 5: `landing_page_recco` ([`orchestrator/research_templates/landing_page_recco.py`](file:///S:/AGI_like/orchestrator/research_templates/landing_page_recco.py))
+### 2.4 Template 5: `landing_page_recco` ([`orchestrator/research_templates/landing_page_recco.py`](../../orchestrator/research_templates/landing_page_recco.py))
 - **Function:** `generate_landing_page_recco_task(client_profile, seed_input=None)`
 - **Surface:** Ads + SEO.
 - **Spec:** Recommends optimal page structure (Hero, Subhead, Proof/Trust elements, CTA) tailored to search intent and offer. Emphasizes structural recommendations with section rationales, NOT full copy rewrites.
@@ -113,7 +113,7 @@ All 4 templates are pure functions `(client_profile, seed_input) -> (spec, pass_
 
 ---
 
-## 3. Test Suite Implementation ([`tests/test_distribution_templates.py`](file:///S:/AGI_like/tests/test_distribution_templates.py))
+## 3. Test Suite Implementation ([`tests/test_distribution_templates.py`](../../tests/test_distribution_templates.py))
 
 A dedicated test suite was authored covering all 4 templates and registered under the `unit` tier in `tests/tiers.json`:
 
@@ -162,17 +162,17 @@ These remain proposed for operator evaluation during Phase 2 (alongside Google A
 ## 6. Files Changed in Step 1b
 
 ### Created:
-- [`orchestrator/research_templates/competitive_serp.py`](file:///S:/AGI_like/orchestrator/research_templates/competitive_serp.py)
-- [`orchestrator/research_templates/ad_copy_variants.py`](file:///S:/AGI_like/orchestrator/research_templates/ad_copy_variants.py)
-- [`orchestrator/research_templates/seo_content_brief.py`](file:///S:/AGI_like/orchestrator/research_templates/seo_content_brief.py)
-- [`orchestrator/research_templates/landing_page_recco.py`](file:///S:/AGI_like/orchestrator/research_templates/landing_page_recco.py)
-- [`tests/test_distribution_templates.py`](file:///S:/AGI_like/tests/test_distribution_templates.py)
+- [`orchestrator/research_templates/competitive_serp.py`](../../orchestrator/research_templates/competitive_serp.py)
+- [`orchestrator/research_templates/ad_copy_variants.py`](../../orchestrator/research_templates/ad_copy_variants.py)
+- [`orchestrator/research_templates/seo_content_brief.py`](../../orchestrator/research_templates/seo_content_brief.py)
+- [`orchestrator/research_templates/landing_page_recco.py`](../../orchestrator/research_templates/landing_page_recco.py)
+- [`tests/test_distribution_templates.py`](../../tests/test_distribution_templates.py)
 
 ### Modified:
-- [`orchestrator/integrity.py`](file:///S:/AGI_like/orchestrator/integrity.py) (A1 cleanup: keyword-only signature, removed dead shuffler)
-- [`orchestrator/task_runner.py`](file:///S:/AGI_like/orchestrator/task_runner.py) (A2 cleanup: removed spec regex fallback)
-- [`orchestrator/research_templates/__init__.py`](file:///S:/AGI_like/orchestrator/research_templates/__init__.py) (exported 4 new templates)
-- [`tests/tiers.json`](file:///S:/AGI_like/tests/tiers.json) (registered `test_distribution_templates` under unit tier; 76 $\to$ 77 unit, 91 $\to$ 92 total)
-- [`docs/CURRENT_STATE.md`](file:///S:/AGI_like/docs/CURRENT_STATE.md) (updated to Step 1b and 92/92 gate status)
-- [`docs/ACTIVE_WORK.json`](file:///S:/AGI_like/docs/ACTIVE_WORK.json) (updated task status)
-- [`.harness/continuity/current.json`](file:///.harness/continuity/current.json) (bumped brief_revision to 132, size < 4096 bytes)
+- [`orchestrator/integrity.py`](../../orchestrator/integrity.py) (A1 cleanup: keyword-only signature, removed dead shuffler)
+- [`orchestrator/task_runner.py`](../../orchestrator/task_runner.py) (A2 cleanup: removed spec regex fallback)
+- [`orchestrator/research_templates/__init__.py`](../../orchestrator/research_templates/__init__.py) (exported 4 new templates)
+- [`tests/tiers.json`](../../tests/tiers.json) (registered `test_distribution_templates` under unit tier; 76 $\to$ 77 unit, 91 $\to$ 92 total)
+- [`docs/CURRENT_STATE.md`](../CURRENT_STATE.md) (updated to Step 1b and 92/92 gate status)
+- [`docs/ACTIVE_WORK.json`](../ACTIVE_WORK.json) (updated task status)
+- `.harness/continuity/current.json` (bumped brief_revision to 132, size < 4096 bytes)

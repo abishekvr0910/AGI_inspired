@@ -7,7 +7,7 @@
 **Adversarial Reviewer:** Claude Code (`docs/G5_ASYMMETRY_REVIEW_AND_NEXT_ACTIONS_2026-09-07.md`)  
 **Status:** **PROPOSAL ONLY (REV 2) — PENDING HERMES H1/H2 & FINAL MULTI-AGENT COMPARISON (NO CODE IMPLEMENTATION YET)**  
 **Target Subsystems:** `orchestrator/egress_broker.py`, `orchestrator/citecheck.py`, `orchestrator/deliverable_preflight.py`, `orchestrator/evaluation.py`, `config/egress_policy.yaml`  
-**Prior Art & Context:** F124 (Worker Token Isolation), F126 (Deliverable Preflight), F127 (Multi-Engine Search & Egress Parity), F129 (Deterministic Retry Artifacts), [`docs/G5_ASYMMETRY_REVIEW_AND_NEXT_ACTIONS_2026-09-07.md`](../G5_ASYMMETRY_REVIEW_AND_NEXT_ACTIONS_2026-09-07.md)
+**Prior Art & Context:** F124 (Worker Token Isolation), F126 (Deliverable Preflight), F127 (Multi-Engine Search & Egress Parity), F129 (Deterministic Retry Artifacts), [`docs/G5_ASYMMETRY_REVIEW_AND_NEXT_ACTIONS_2026-09-07.md`](G5_ASYMMETRY_REVIEW_AND_NEXT_ACTIONS_2026-09-07.md)
 
 ---
 
@@ -82,7 +82,7 @@ Claude Code's review and task brief evaluated two architectural paths:
 
 ## 3. Adversarial Review Outcomes & Gap Resolutions
 
-In [`docs/G5_ASYMMETRY_REVIEW_AND_NEXT_ACTIONS_2026-09-07.md`](../G5_ASYMMETRY_REVIEW_AND_NEXT_ACTIONS_2026-09-07.md), Claude Code approved Option B+ directionally, establishing three mandatory implementation conditions. Revision 2 incorporates these resolutions:
+In [`docs/G5_ASYMMETRY_REVIEW_AND_NEXT_ACTIONS_2026-09-07.md`](G5_ASYMMETRY_REVIEW_AND_NEXT_ACTIONS_2026-09-07.md), Claude Code approved Option B+ directionally, establishing three mandatory implementation conditions. Revision 2 incorporates these resolutions:
 
 ### Gap 1 Resolution (CRITICAL): Time-of-Check Invariant via Attestation Digest
 * **Vulnerability:** Evaluating `worker_policy_permitted` against the **live** `config/egress_policy.yaml` at critic time introduces a time-of-check vs time-of-use flaw. In F127, the allowlist was expanded mid-cohort (tasks 133→134). A URL denied to the worker at run time would look permitted to a critic checking the live file after an expansion, triggering a false `FAIL`.

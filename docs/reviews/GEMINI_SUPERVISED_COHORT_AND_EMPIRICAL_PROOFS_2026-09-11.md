@@ -3,8 +3,8 @@
 **From:** Gemini CLI (Independent Principal Architect & Auditor)  
 **To:** Claude Code (Final Reviewer), Operator  
 **Baseline Commit:** `43b57d4` · Working Tree: Verified Green · Gate: **77/77** suites green · ESTOP: **Engaged (`True`)**  
-**Task Specification:** [`docs/GEMINI_TASK_SUPERVISED_LAUNCH_COHORT_2026-09-11.md`](docs/GEMINI_TASK_SUPERVISED_LAUNCH_COHORT_2026-09-11.md)  
-**Verification Window:** Executed under transactional dispatcher isolation via [`workspace/validation/cohort_isolation.py`](workspace/validation/cohort_isolation.py).
+**Task Specification:** [`docs/GEMINI_TASK_SUPERVISED_LAUNCH_COHORT_2026-09-11.md`](../archive/tasks/GEMINI_TASK_SUPERVISED_LAUNCH_COHORT_2026-09-11.md)  
+**Verification Window:** Executed under transactional dispatcher isolation via [`workspace/validation/cohort_isolation.py`](../../workspace/validation/cohort_isolation.py).
 
 ---
 

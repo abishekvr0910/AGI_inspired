@@ -24,7 +24,7 @@ Following Claude Code's recommendation and the Operator's directive to separate 
 ## 1. Task 208 Scorecard & Provenance (Parse-Don't-Trust)
 
 ### 1.1 Ledger Row
-Parsed directly from [`ledger/ledger.db`](../../ledger/ledger.db):
+Parsed directly from `ledger/ledger.db`:
 ```json
 {
   "task_id": 208,
@@ -43,7 +43,7 @@ Parsed directly from [`ledger/ledger.db`](../../ledger/ledger.db):
 ```
 
 ### 1.2 Token Reconciliation (Exact Match)
-* **Usage File:** [`runs/task208_a1_mission.usage.json`](../../runs/task208_a1_mission.usage.json) $\to$ `input_tokens: 37,600`, `output_tokens: 8,802`
+* **Usage File:** `runs/task208_a1_mission.usage.json` $\to$ `input_tokens: 37,600`, `output_tokens: 8,802`
 * **Ledger Row:** `tokens_in: 37,600`, `tokens_out: 8,802`
 * **Reconciliation Verdict:** **EXACT 100% MATCH** (`Match: True`). Total tokens: 46,402.
 
@@ -58,7 +58,7 @@ Parsed directly from [`ledger/ledger.db`](../../ledger/ledger.db):
 ## 2. Deliverable & Critic Trace Analysis
 
 ### 2.1 Deliverable Substance
-File: [`workspace/shopify/2026-W37_cohort-2026-w36-m6-capability-selection-identify-the-most-c.md`](../../workspace/shopify/2026-W37_cohort-2026-w36-m6-capability-selection-identify-the-most-c.md) (2,898 bytes).
+File: `workspace/shopify/2026-W37_cohort-2026-w36-m6-capability-selection-identify-the-most-c.md` (2,898 bytes).
 * **Named Tool:** `cc-hindsight` explicitly identified as the most-mentioned AI prompt library tool on Hacker News in the last 90 days.
 * **HN Algolia Search API Query:** Fully cited with exact parameters:
   `https://hn.algolia.com/api/v1/search?query=%22prompt+library%22&tags=story&hitsPerPage=50&numericFilters=created_at_i%3E%3D1781481600` (retrieved 2026-09-13, confidence 3).
@@ -67,7 +67,7 @@ File: [`workspace/shopify/2026-W37_cohort-2026-w36-m6-capability-selection-ident
 * **Declaration Section:** Explicitly notes HN Algolia API was accessible and used, with no blocking or proxy failures.
 
 ### 2.2 Critic Reasoning Trace
-Parsed directly from [`runs/task208_a1_critic_reasoning.txt`](../../runs/task208_a1_critic_reasoning.txt):
+Parsed directly from `runs/task208_a1_critic_reasoning.txt`:
 ```
 # reasoning trace — model=glm-5.2:cloud — 2026-09-13T14:35:42
 

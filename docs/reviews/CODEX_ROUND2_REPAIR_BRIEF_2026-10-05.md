@@ -12,7 +12,7 @@
 
 ## 1. Executive Summary
 
-This brief reports the remediation, verification, and regression locking of all 5 findings documented in [`docs/reviews/CODEX_RR2_RR5_ROUND2_REVIEW_2026-10-05.md`](docs/reviews/CODEX_RR2_RR5_ROUND2_REVIEW_2026-10-05.md):
+This brief reports the remediation, verification, and regression locking of all 5 findings documented in [`docs/reviews/CODEX_RR2_RR5_ROUND2_REVIEW_2026-10-05.md`](CODEX_RR2_RR5_ROUND2_REVIEW_2026-10-05.md):
 
 1. **Finding 4 (Test Isolation):** Prevented tests from writing to the host Credential Manager or provisioning fallback files. Intercepted `win32cred.CredWrite` via `tests/live_guard/sitecustomize.py`, and isolated `tests/test_cost_accounting.py` using an ephemeral in-memory Ed25519 keypair fixture with assertion guards against store mutation.
 2. **Finding 2 (Review Authentication Binding & Signed Failures):** Bound review tokens to `task_id`, `artifact_sha256`, and `expected_verdict` in `audit_human_verdicts` and `weekly_fitness`. Token replay across tasks fails validation. Signed failures (`verdict="fail"`) are counted as `operator_fail`, eliminating false 100% independent accuracy.

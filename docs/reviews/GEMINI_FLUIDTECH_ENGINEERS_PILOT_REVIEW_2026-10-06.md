@@ -94,7 +94,7 @@ Fluidtech should position itself directly against these import vulnerabilities a
 
 The following grounded deliverables were authored in `workspace/clients/fluidtech-engineers-india/`:
 
-1. **[`profile.json`](file:///S:/AGI_like/workspace/clients/fluidtech-engineers-india/profile.json):** Validated against all 12 required fields in `orchestrator/client_profile.py`:
+1. **`profile.json`:** Validated against all 12 required fields in `orchestrator/client_profile.py`:
    - `client_id`: `"fluidtech-engineers-india"`
    - `display_name`: `"Fluidtech Engineers India"`
    - `domain`: `"industrial wet milling, grinding & dispersing machinery"`
@@ -103,13 +103,13 @@ The following grounded deliverables were authored in `workspace/clients/fluidtec
    - `landing_url`: `"https://fluidtechindia.com"`
    - `competitors`: 5 Chinese URLs (Longly, Boyee, ELE, Pengyi, Siehe)
    - `forbidden_claims`: 4 superlative bans strictly enforced.
-2. **[`keyword_research.md`](file:///S:/AGI_like/workspace/clients/fluidtech-engineers-india/keyword_research.md):** 8 high-intent commercial and transactional queries categorized by funnel stage (`industrial bead mill manufacturer`, `horizontal bead mill price`, `basket mill for paint ink`, `high speed disperser machine`, etc.).
-3. **[`negative_keyword_harvest.md`](file:///S:/AGI_like/workspace/clients/fluidtech-engineers-india/negative_keyword_harvest.md):** 6 budget-waste negative phrase exclusions (`diy bead mill instructions`, `used bead mill olx india`, `bead mill operator jobs`, etc.).
-4. **[`ad_copy_variants.md`](file:///S:/AGI_like/workspace/clients/fluidtech-engineers-india/ad_copy_variants.md):** 15 unique RSA headlines ($\le 30$ chars) and 4 descriptions ($\le 90$ chars) incorporating the competitive counter-strategy.
-5. **[`competitive_serp.md`](file:///S:/AGI_like/workspace/clients/fluidtech-engineers-india/competitive_serp.md):** In-depth analysis of 5 Chinese rankers with exploitable gaps.
-6. **[`audience_pain_point_research.md`](file:///S:/AGI_like/workspace/clients/fluidtech-engineers-india/audience_pain_point_research.md):** Psychology mapping covering import downtime panic, solvent explosion anxieties, and metal contamination risks.
-7. **[`landing_page_recco.md`](file:///S:/AGI_like/workspace/clients/fluidtech-engineers-india/landing_page_recco.md):** 5 conversion architecture sections (Hero, Comparison Matrix, Spec Grid, Pilot Lab CTA, Rapid RFQ).
-8. **[`seo_content_brief.md`](file:///S:/AGI_like/workspace/clients/fluidtech-engineers-india/seo_content_brief.md):** Comprehensive H1/H2/H3 outline for organic search domination.
+2. **`keyword_research.md`:** 8 high-intent commercial and transactional queries categorized by funnel stage (`industrial bead mill manufacturer`, `horizontal bead mill price`, `basket mill for paint ink`, `high speed disperser machine`, etc.).
+3. **`negative_keyword_harvest.md`:** 6 budget-waste negative phrase exclusions (`diy bead mill instructions`, `used bead mill olx india`, `bead mill operator jobs`, etc.).
+4. **`ad_copy_variants.md`:** 15 unique RSA headlines ($\le 30$ chars) and 4 descriptions ($\le 90$ chars) incorporating the competitive counter-strategy.
+5. **`competitive_serp.md`:** In-depth analysis of 5 Chinese rankers with exploitable gaps.
+6. **`audience_pain_point_research.md`:** Psychology mapping covering import downtime panic, solvent explosion anxieties, and metal contamination risks.
+7. **`landing_page_recco.md`:** 5 conversion architecture sections (Hero, Comparison Matrix, Spec Grid, Pilot Lab CTA, Rapid RFQ).
+8. **`seo_content_brief.md`:** Comprehensive H1/H2/H3 outline for organic search domination.
 
 ---
 
@@ -154,7 +154,7 @@ Programmatic verification confirmed 100% adherence to Google Ads Editor specific
 ## 6. Handoff & Operational Summary
 
 The client package for `fluidtech-engineers-india` is fully compiled, self-contained, and ready for offline inspection. Operators can immediately inspect:
-- Strategy Dossier HTML: [`workspace/clients/fluidtech-engineers-india/strategy_dossier.html`](file:///S:/AGI_like/workspace/clients/fluidtech-engineers-india/strategy_dossier.html)
-- Strategy Dossier Markdown: [`workspace/clients/fluidtech-engineers-india/strategy_dossier.md`](file:///S:/AGI_like/workspace/clients/fluidtech-engineers-india/strategy_dossier.md)
-- Campaign JSON: [`workspace/clients/fluidtech-engineers-india/campaign_structure.json`](file:///S:/AGI_like/workspace/clients/fluidtech-engineers-india/campaign_structure.json)
-- Google Ads Editor Import CSV: [`workspace/clients/fluidtech-engineers-india/google_ads_editor_import.csv`](file:///S:/AGI_like/workspace/clients/fluidtech-engineers-india/google_ads_editor_import.csv)
+- Strategy Dossier HTML: `workspace/clients/fluidtech-engineers-india/strategy_dossier.html`
+- Strategy Dossier Markdown: `workspace/clients/fluidtech-engineers-india/strategy_dossier.md`
+- Campaign JSON: `workspace/clients/fluidtech-engineers-india/campaign_structure.json`
+- Google Ads Editor Import CSV: `workspace/clients/fluidtech-engineers-india/google_ads_editor_import.csv`

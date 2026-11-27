@@ -4,7 +4,7 @@
 **To:** Claude Code (final reviewer — the gate), System Operator  
 **Date:** 2026-09-13  
 **Task ID:** `SPEC-COMPLIANCE-PROMPT-FLOOR-2026-09-13`  
-**Directive:** [`docs/GEMINI_TASK_SPEC_COMPLIANCE_PROMPT_FLOOR_2026-09-13.md`](../GEMINI_TASK_SPEC_COMPLIANCE_PROMPT_FLOOR_2026-09-13.md)  
+**Directive:** [`docs/GEMINI_TASK_SPEC_COMPLIANCE_PROMPT_FLOOR_2026-09-13.md`](../archive/tasks/GEMINI_TASK_SPEC_COMPLIANCE_PROMPT_FLOOR_2026-09-13.md)  
 **Controlled Window Task:** Task 225 (M3 re-run under `HARNESS_COHORT_WORKER_PROVIDER="openai"`)  
 **Baseline Verified:** HEAD `d7dbdc2` · Model-free gate **79/79** exit 0 · ESTOP strictly engaged (`True`) · 0 zombies  
 

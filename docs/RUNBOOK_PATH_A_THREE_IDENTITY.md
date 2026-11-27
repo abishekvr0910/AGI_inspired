@@ -16,7 +16,7 @@ Path A provisions dedicated, least-privilege Windows user accounts (`AGI_Worker`
 
 * **Dedicated Identity & Access Control:** Real OS account separation with distinct SIDs, protected DACLs, and WFP firewall filtering enforcing broker-only egress.
 * **Dedicated Worker Profile:** Native filesystem writability under `workspace/worker_home/`.
-* **Does NOT Resolve Mission M2 (Chromium exit 21):** Empirically disproved by Task 173 (which ran under Path A and still exited with code 21 `Failed to create a ProcessSingleton`). Chromium's multi-process named mutex fails across Windows restricted token / Job Object UI boundaries even with a dedicated profile. Running headless Chrome requires `--no-sandbox` (documented in Section 7 of [`docs/THREE_IDENTITY_DEPLOYMENT_GUIDE_2026-09-08.md`](docs/THREE_IDENTITY_DEPLOYMENT_GUIDE_2026-09-08.md)) or an out-of-process browser daemon. Path A is isolation/identity progress, not browser-capability progress.
+* **Does NOT Resolve Mission M2 (Chromium exit 21):** Empirically disproved by Task 173 (which ran under Path A and still exited with code 21 `Failed to create a ProcessSingleton`). Chromium's multi-process named mutex fails across Windows restricted token / Job Object UI boundaries even with a dedicated profile. Running headless Chrome requires `--no-sandbox` (documented in Section 7 of [`docs/THREE_IDENTITY_DEPLOYMENT_GUIDE_2026-09-08.md`](THREE_IDENTITY_DEPLOYMENT_GUIDE_2026-09-08.md)) or an out-of-process browser daemon. Path A is isolation/identity progress, not browser-capability progress.
 
 ### 1.2 What Path A Does NOT Deliver (Isolation Ceiling Discipline)
 * **Path A is capability progress, not an isolation jump past the kernel.**

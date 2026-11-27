@@ -12,7 +12,7 @@
 
 ## 1. Executive Summary & Context
 
-Following Claude Code's directive [`docs/GEMINI_TASK_SPEC_COMPLIANCE_PROMPT_FLOOR_2026-09-13.md`](../GEMINI_TASK_SPEC_COMPLIANCE_PROMPT_FLOOR_2026-09-13.md), the spec-compliance prompt floor was fully implemented, unit tested, verified empirically on live traffic under controlled window (Task 225), and committed to `master` (`4798ebc`).
+Following Claude Code's directive [`docs/GEMINI_TASK_SPEC_COMPLIANCE_PROMPT_FLOOR_2026-09-13.md`](../archive/tasks/GEMINI_TASK_SPEC_COMPLIANCE_PROMPT_FLOOR_2026-09-13.md), the spec-compliance prompt floor was fully implemented, unit tested, verified empirically on live traffic under controlled window (Task 225), and committed to `master` (`4798ebc`).
 
 ### 1.1 Empirical Results from Task 225 (Controlled M3 Re-Run)
 - **Frontier Serving & Provenance:** 100% served by `openai-api/gpt-4o` across initial worker run and 2 repair dispatches (zero fallbacks). Tokens matched ledger exactly: 33,825 in / 2,479 out (~$0.11 USD).
@@ -41,7 +41,7 @@ In today's strategic review, the Operator made a definitive decision:
 - **Reject Option C (General Coding Agent):** Competing directly with Claude Code / Cursor / Devin on general-purpose coding from a local harness is a misallocation of resources against frontier labs with multi-million-dollar training clusters.
 - **Commit to Option A + Option B (The Enterprise Frontier AI Containment & Attestation Platform):**
   - **Option B (The Engine / Trust Gateway):** An enterprise OS containment layer that wraps around frontier models (GPT-4o, Claude, etc.) to enforce zero data exfiltration (WFP deny-direct-egress + proxy broker), token budget caps, 3-identity Windows token isolation, and immutable WORM audit replication (S3 Object Lock).
-  - **Option A (The Flagship Appliance):** An autonomous market intelligence and research appliance running *inside* the gateway that enforces real-time anti-hallucination verification ([`orchestrator/citecheck.py`](file:///S:/AGI_like/orchestrator/citecheck.py)) and emits cryptographically signed, legally defensible deliverables.
+  - **Option A (The Flagship Appliance):** An autonomous market intelligence and research appliance running *inside* the gateway that enforces real-time anti-hallucination verification ([`orchestrator/citecheck.py`](../../orchestrator/citecheck.py)) and emits cryptographically signed, legally defensible deliverables.
 
 The product's value proposition is clear: **Deploy frontier models with zero data exfiltration, zero hallucinations, and tamper-evident cryptographic audit trails.**
 
@@ -82,10 +82,10 @@ flowchart TD
 
 #### Phase 1 (Week 1): Policy Governance & 7/7 Closure
 - **Problem:** Currently, adding verified review domains from `runs/policy_expansion_candidates.jsonl` requires manual YAML editing, manual Ed25519 re-signing, and manual file staging.
-- **Implementation:** Build a policy governance module ([`orchestrator/policy_manager.py`](file:///S:/AGI_like/orchestrator/policy_manager.py)) with an operator CLI (`python -m orchestrator.policy_manager approve <candidate-domain>`) that:
+- **Implementation:** Build a policy governance module ([`orchestrator/policy_manager.py`](../../orchestrator/policy_manager.py)) with an operator CLI (`python -m orchestrator.policy_manager approve <candidate-domain>`) that:
   1. Validates host syntax and checks against known blocklists.
-  2. Appends the domain to [`config/egress_policy.yaml`](file:///S:/AGI_like/config/egress_policy.yaml).
-  3. Re-signs the attestation token via [`scripts/enforce_worker_firewall.ps1`](file:///S:/AGI_like/scripts/enforce_worker_firewall.ps1).
+  2. Appends the domain to [`config/egress_policy.yaml`](../../config/egress_policy.yaml).
+  3. Re-signs the attestation token via [`scripts/enforce_worker_firewall.ps1`](../../scripts/enforce_worker_firewall.ps1).
 - **Milestone:** Authorize candidates (`allbestapps.net`, `best-ai.org`, `justprompt.io`, `wbh.digital`, `scam-detector.com`), re-run M3 and M5 under controlled window, and empirically prove a **7/7 (100%) live cohort pass**.
 
 #### Phase 2 (Week 2): Frontier Trust Gateway Core
@@ -109,7 +109,7 @@ flowchart TD
 #### Phase 4 (Week 4): Single-Command Installer & Clean-Machine Release
 - **Problem:** The system is deployed on the developer workstation; enterprise customers need to run on fresh Windows Server / cloud instances without manual account configuration.
 - **Implementation:**
-  - Consolidate [`scripts/deploy_three_identity.ps1`](file:///S:/AGI_like/scripts/deploy_three_identity.ps1) into a single-command installer (`install.ps1`):
+  - Consolidate [`scripts/deploy_three_identity.ps1`](../../scripts/deploy_three_identity.ps1) into a single-command installer (`install.ps1`):
     - Provisions `AGI_Signer` and `AGI_Worker` accounts with random passwords in Credential Manager.
     - Sets protected DACLs and installs the `AGI_AuditSigner` Windows service.
     - Provisions WFP loopback allow and direct egress deny rules.

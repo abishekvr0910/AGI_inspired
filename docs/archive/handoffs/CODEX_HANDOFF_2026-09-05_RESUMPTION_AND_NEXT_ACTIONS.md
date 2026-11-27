@@ -19,7 +19,7 @@
      - Principal Architect (`01a06e51-1bbd-7312-bcb9-440ced144a99`): Fully salvaged (132 KB, comprehensive findings).
      - Security Engineer (`01a06e51-1f87-74e2-ac18-a850b9adc23b`), DevOps Specialist (`01a06e51-2332-7412-ac71-7c2b13b79f17`), Quality Assessor (`01a06e51-26e1-77d0-8fda-f3220603263d`): Partial transcripts extracted.
 2. **Gemini Independent Architectural & Governance Audit:**
-   - Authored a comprehensive 4-lens evaluation and answers to the 10-question multi-agent governance audit in [`docs/reviews/GEMINI_AUDIT_AND_REVIEW_2026-09-05.md`](GEMINI_AUDIT_AND_REVIEW_2026-09-05.md).
+   - Authored a comprehensive 4-lens evaluation and answers to the 10-question multi-agent governance audit in [`docs/reviews/GEMINI_AUDIT_AND_REVIEW_2026-09-05.md`](../../reviews/GEMINI_AUDIT_AND_REVIEW_2026-09-05.md).
    - Key identified vulnerability: `orchestrator/egress_broker.py` prematurely broke TCP socket relays on EOF (`b""`), dropping in-flight reverse data and lacking real integration tests.
 3. **Claude Code Upstream Fixes (`7c1d19f` - F111):**
    - Fail-closed SQLite migrations in `orchestrator/batch_runner.py` (aborts with code 75 before touching runlock or ledger on `(-1, -1)`).
@@ -88,7 +88,7 @@
 You now have full freedom to decide the next direction. Three primary paths are open:
 
 ### Path A: Prepare Host Deployment per P1 Security Blueprint
-* Reference: [`docs/EGRESS_AND_AUDIT_DEPLOYMENT_RUNBOOK_2026-09-04.md`](EGRESS_AND_AUDIT_DEPLOYMENT_RUNBOOK_2026-09-04.md) and [`docs/SECURITY_BLUEPRINT_2026-09-04.md`](SECURITY_BLUEPRINT_2026-09-04.md).
+* Reference: [`docs/EGRESS_AND_AUDIT_DEPLOYMENT_RUNBOOK_2026-09-04.md`](../../EGRESS_AND_AUDIT_DEPLOYMENT_RUNBOOK_2026-09-04.md) and [`docs/SECURITY_BLUEPRINT_2026-09-04.md`](../../SECURITY_BLUEPRINT_2026-09-04.md).
 * The 4 remaining release preflight blockers are host-level deployment actions:
   1. Setting up restricted Windows worker identity & OS-enforced egress firewall boundary.
   2. Generating the signed boundary attestation token for `HARNESS_EGRESS_ATTESTATION`.
@@ -103,7 +103,7 @@ You now have full freedom to decide the next direction. Three primary paths are 
 * If the operator is ready, merge/fast-forward these commits into `master`, refresh continuity to reference `master`, and verify the gate on `master`.
 
 ### Path C: Address Further Architectural Audit Findings
-* Review [`docs/reviews/GEMINI_AUDIT_AND_REVIEW_2026-09-05.md`](reviews/GEMINI_AUDIT_AND_REVIEW_2026-09-05.md) for remaining architectural opportunities:
+* Review [`docs/reviews/GEMINI_AUDIT_AND_REVIEW_2026-09-05.md`](../../reviews/GEMINI_AUDIT_AND_REVIEW_2026-09-05.md) for remaining architectural opportunities:
   - SQLite WAL journal mode and busy-timeout configuration for concurrent reads/audits.
   - Hardening task retry loops against speculative state pollution.
   - Dynamic citecheck retry tuning.

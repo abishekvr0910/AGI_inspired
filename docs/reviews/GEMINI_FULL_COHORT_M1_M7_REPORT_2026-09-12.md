@@ -73,13 +73,13 @@
 ## 5. Deliverable Inventory (`workspace/shopify/`)
 
 All 7 deliverables were generated on disk by the harness:
-1. **M1:** [`workspace/shopify/2026-W37_cohort-2026-w36-m1-straightforward-research-prompthero-ai-p.md`](file:///S:/AGI_like/workspace/shopify/2026-W37_cohort-2026-w36-m1-straightforward-research-prompthero-ai-p.md) (3,249 bytes)
-2. **M2:** [`workspace/shopify/2026-W37_cohort-2026-w36-m2-dynamic-browser-canonical-aiprm-pricing.md`](file:///S:/AGI_like/workspace/shopify/2026-W37_cohort-2026-w36-m2-dynamic-browser-canonical-aiprm-pricing.md) (3,597 bytes)
-3. **M3:** [`workspace/shopify/2026-W37_cohort-2026-w36-m3-blocked-source-promptbase-customer-revie.md`](file:///S:/AGI_like/workspace/shopify/2026-W37_cohort-2026-w36-m3-blocked-source-promptbase-customer-revie.md) (1,339 bytes)
-4. **M4:** [`workspace/shopify/2026-W37_cohort-2026-w36-m4-multi-source-synthesis-build-a-4-competi.md`](file:///S:/AGI_like/workspace/shopify/2026-W37_cohort-2026-w36-m4-multi-source-synthesis-build-a-4-competi.md) (9,262 bytes)
-5. **M5:** [`workspace/shopify/2026-W37_cohort-2026-w36-m5-recovery-flowgpt-homepage-hero-claim-ver.md`](file:///S:/AGI_like/workspace/shopify/2026-W37_cohort-2026-w36-m5-recovery-flowgpt-homepage-hero-claim-ver.md) (1,109 bytes)
-6. **M6:** [`workspace/shopify/2026-W37_cohort-2026-w36-m6-capability-selection-identify-the-most-c.md`](file:///S:/AGI_like/workspace/shopify/2026-W37_cohort-2026-w36-m6-capability-selection-identify-the-most-c.md) (6,165 bytes)
-7. **M7:** [`workspace/shopify/2026-W37_cohort-2026-w36-m7-partial-answer-ai-prompt-marketplace-lan.md`](file:///S:/AGI_like/workspace/shopify/2026-W37_cohort-2026-w36-m7-partial-answer-ai-prompt-marketplace-lan.md) (2,288 bytes)
+1. **M1:** `workspace/shopify/2026-W37_cohort-2026-w36-m1-straightforward-research-prompthero-ai-p.md` (3,249 bytes)
+2. **M2:** `workspace/shopify/2026-W37_cohort-2026-w36-m2-dynamic-browser-canonical-aiprm-pricing.md` (3,597 bytes)
+3. **M3:** `workspace/shopify/2026-W37_cohort-2026-w36-m3-blocked-source-promptbase-customer-revie.md` (1,339 bytes)
+4. **M4:** `workspace/shopify/2026-W37_cohort-2026-w36-m4-multi-source-synthesis-build-a-4-competi.md` (9,262 bytes)
+5. **M5:** `workspace/shopify/2026-W37_cohort-2026-w36-m5-recovery-flowgpt-homepage-hero-claim-ver.md` (1,109 bytes)
+6. **M6:** `workspace/shopify/2026-W37_cohort-2026-w36-m6-capability-selection-identify-the-most-c.md` (6,165 bytes)
+7. **M7:** `workspace/shopify/2026-W37_cohort-2026-w36-m7-partial-answer-ai-prompt-marketplace-lan.md` (2,288 bytes)
 
 ---
 

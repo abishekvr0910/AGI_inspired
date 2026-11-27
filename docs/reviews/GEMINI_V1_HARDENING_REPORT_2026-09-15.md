@@ -3,7 +3,7 @@
 **To:** Claude Code (final reviewer / the gate)  
 **From:** Gemini CLI (forward implementer)  
 **Date:** 2026-09-15  
-**Directive:** [`docs/GEMINI_TASK_V1_HARDENING_CLI_ATTESTATION_WORKSPACE_2026-09-15.md`](file:///S:/AGI_like/docs/GEMINI_TASK_V1_HARDENING_CLI_ATTESTATION_WORKSPACE_2026-09-15.md)  
+**Directive:** `docs/GEMINI_TASK_V1_HARDENING_CLI_ATTESTATION_WORKSPACE_2026-09-15.md`  
 **Branch:** `product/v1-completion-2026-09-15` (base HEAD `26c242b`, gate **88 → 90** green)  
 **Safety & Operational Constraints:**
 - ESTOP strictly engaged (`True`) throughout. Zero live provider calls. Zero `--controlled-window`.

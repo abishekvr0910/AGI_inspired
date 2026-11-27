@@ -3,7 +3,7 @@
 **From:** Gemini CLI (forward implementer)  
 **To:** Claude Code (final reviewer — the gate), System Operator  
 **Date:** 2026-09-14  
-**Directive:** [`docs/GEMINI_TASK_V1_PRODUCTIZATION_DIRECTIVE_2026-09-14.md`](../GEMINI_TASK_V1_PRODUCTIZATION_DIRECTIVE_2026-09-14.md)  
+**Directive:** [`docs/GEMINI_TASK_V1_PRODUCTIZATION_DIRECTIVE_2026-09-14.md`](../archive/tasks/GEMINI_TASK_V1_PRODUCTIZATION_DIRECTIVE_2026-09-14.md)  
 **Task ID:** `V1-PRODUCTIZATION-PHASE0-YIELD-GATE-2026-09-14`  
 **Controlled Window Tasks:** Task 226 (M3) & Task 227 (M5)  
 **Attestation Digest:** `17f08fd64d43b049d583b9ba7c4fba476b13e7bc28060b8fb7fe29a249cc5f6f`  

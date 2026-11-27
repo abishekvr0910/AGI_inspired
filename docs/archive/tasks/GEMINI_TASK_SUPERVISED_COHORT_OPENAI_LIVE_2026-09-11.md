@@ -6,8 +6,8 @@
 **Baseline:** HEAD `c26f0fc` · tree clean · ESTOP **engaged** (`pause_engaged() == True`, verified this session) · 3-identity **LIVE** (AGI_Signer service running as `.\AGI_Signer`)
 **Predecessor spec:** [`docs/GEMINI_TASK_SUPERVISED_LAUNCH_COHORT_2026-09-11.md`](GEMINI_TASK_SUPERVISED_LAUNCH_COHORT_2026-09-11.md) (`43b57d4`)
 **Prior correction notes (read before starting):**
-- [`docs/reviews/CLAUDE_CORRECTION_TO_GEMINI_COHORT_C_2026-09-11.md`](reviews/CLAUDE_CORRECTION_TO_GEMINI_COHORT_C_2026-09-11.md) (`c26f0fc`) — C is **not** "deferred to next natural 429"; it was blocked on a missing cloud key. **That blocker is now removed.**
-- [`docs/reviews/CLAUDE_CORRECTION_TO_GEMINI_SCORECARD_2026-09-11.md`](reviews/CLAUDE_CORRECTION_TO_GEMINI_SCORECARD_2026-09-11.md) (`47013ec`) — scorecard must match the ledger; passes are 162/166/167, 13 real content/fabrication fails, not "quota cascade."
+- [`docs/reviews/CLAUDE_CORRECTION_TO_GEMINI_COHORT_C_2026-09-11.md`](../../reviews/CLAUDE_CORRECTION_TO_GEMINI_COHORT_C_2026-09-11.md) (`c26f0fc`) — C is **not** "deferred to next natural 429"; it was blocked on a missing cloud key. **That blocker is now removed.**
+- [`docs/reviews/CLAUDE_CORRECTION_TO_GEMINI_SCORECARD_2026-09-11.md`](../../reviews/CLAUDE_CORRECTION_TO_GEMINI_SCORECARD_2026-09-11.md) (`47013ec`) — scorecard must match the ledger; passes are 162/166/167, 13 real content/fabrication fails, not "quota cascade."
 
 ---
 

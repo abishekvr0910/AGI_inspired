@@ -62,21 +62,21 @@ A bounded, model-free postmortem was conducted without disengaging ESTOP or cons
 
 ## 3. Implemented Code Repairs
 
-1. **Pre-emptive Monkey Patching in [`orchestrator/controlled_hermes.py`](file:///S:/AGI_like/orchestrator/controlled_hermes.py):**
+1. **Pre-emptive Monkey Patching in [`orchestrator/controlled_hermes.py`](../../orchestrator/controlled_hermes.py):**
    - Moved `import tools.async_delegation as _ad; _ad.restore_undelivered_completions = lambda *a, **kw: 0` to execute **prior to** importing `run_agent` or `hermes_cli.oneshot`.
    - Result: `ProcessRegistry.__init__` receives the patched no-op lambda during import, completely eliminating the SQLite database access and `unable to open database file` failure.
 
-2. **Dedicated Worker Home & Config Resolution in [`orchestrator/execution.py`](file:///S:/AGI_like/orchestrator/execution.py):**
+2. **Dedicated Worker Home & Config Resolution in [`orchestrator/execution.py`](../../orchestrator/execution.py):**
    - Redirected `HERMES_HOME` from `.harness` to the dedicated worker home directory (`workspace/worker_home`, derived from `env["USERPROFILE"]`).
    - Added automatic seeding/verification of `config.yaml` in the worker home if missing, ensuring custom provider definitions (`custom:byteplus-coding`) are always resolvable.
    - Ensured `HARNESS_WORKER_HOME` defaults cleanly to `workspace/worker_home` if not set in the ambient environment.
 
-3. **Prompt Stdin Closure in [`orchestrator/execution.py`](file:///S:/AGI_like/orchestrator/execution.py) and [`orchestrator/pty_daemon.py`](file:///S:/AGI_like/orchestrator/pty_daemon.py):**
+3. **Prompt Stdin Closure in [`orchestrator/execution.py`](../../orchestrator/execution.py) and [`orchestrator/pty_daemon.py`](../../orchestrator/pty_daemon.py):**
    - Supported `close_stdin: bool = False` in `pty_daemon.create_contained_process`.
    - In `execution.py`, explicitly close `proc.stdin` immediately after process spawn.
    - Result: Child processes running non-interactively receive an immediate EOF on `sys.stdin` rather than deadlocking.
 
-4. **Toolset Trimming in [`orchestrator/execution.py`](file:///S:/AGI_like/orchestrator/execution.py):**
+4. **Toolset Trimming in [`orchestrator/execution.py`](../../orchestrator/execution.py):**
    - Replaced `-t web,browser` with `-t web`.
    - The in-process DuckDuckGo search adapter handles queries directly via the attested egress broker on `127.0.0.1:8787`, avoiding desktop UI restrictions entirely.
 
@@ -106,9 +106,9 @@ Exit Code: 0
 
 ## 5. Active System State
 
-- **ESTOP State:** Strictly engaged (`True`) in [`.harness/estop.json`](file:///S:/AGI_like/.harness/estop.json).
+- **ESTOP State:** Strictly engaged (`True`) in `.harness/estop.json`.
 - **Firewall Rules:** `AGI_Worker_Allow_Broker_Loopback` and `AGI_Worker_Deny_Direct_Egress` verified `[PASS] ENABLED`.
-- **Egress Attestation:** Signed token verified at [`.harness/egress_attestation.signed`](file:///S:/AGI_like/.harness/egress_attestation.signed).
+- **Egress Attestation:** Signed token verified at [`.harness/egress_attestation.signed`](../../.harness/egress_attestation.signed).
 - **Background Egress Broker:** Running on `127.0.0.1:8787`.
-- **Active Task Registry:** Updated in [`docs/ACTIVE_WORK.json`](file:///S:/AGI_like/docs/ACTIVE_WORK.json).
+- **Active Task Registry:** Updated in [`docs/ACTIVE_WORK.json`](../ACTIVE_WORK.json).
 - **Live Cohort Status:** Bounded and blocked pending operator review and upstream quota reset.

@@ -3,7 +3,7 @@
 **To:** Claude Code (final reviewer / the gate)  
 **From:** Gemini CLI (forward implementer)  
 **Date:** 2026-09-16  
-**Directive:** [`docs/GEMINI_TASK_DISTRIBUTION_ENGINE_PHASE1_2026-09-16.md`](file:///S:/AGI_like/docs/GEMINI_TASK_DISTRIBUTION_ENGINE_PHASE1_2026-09-16.md)  
+**Directive:** `docs/GEMINI_TASK_DISTRIBUTION_ENGINE_PHASE1_2026-09-16.md`  
 **Branch:** `product/v1-completion-2026-09-15`  
 **Gate Status:** **91/91 suites green** (unit: 76, containment: 8, integration: 7; exit code 0)  
 **Safety & Invariant Status:**
@@ -121,20 +121,20 @@ Every registered suite passed with zero errors, zero failures, and zero unhandle
 ## 5. Active Registry & Files Changed
 
 ### Files Created:
-- [`orchestrator/client_profile.py`](file:///S:/AGI_like/orchestrator/client_profile.py): Client profile store, validator, and loader.
-- [`orchestrator/research_templates/__init__.py`](file:///S:/AGI_like/orchestrator/research_templates/__init__.py): Template exports.
-- [`orchestrator/research_templates/keyword_research.py`](file:///S:/AGI_like/orchestrator/research_templates/keyword_research.py): Step 1a keyword research pure template function.
-- [`tests/test_distribution_keyword_research.py`](file:///S:/AGI_like/tests/test_distribution_keyword_research.py): Step 1a kill-assumption probe suite.
+- [`orchestrator/client_profile.py`](../../orchestrator/client_profile.py): Client profile store, validator, and loader.
+- [`orchestrator/research_templates/__init__.py`](../../orchestrator/research_templates/__init__.py): Template exports.
+- [`orchestrator/research_templates/keyword_research.py`](../../orchestrator/research_templates/keyword_research.py): Step 1a keyword research pure template function.
+- [`tests/test_distribution_keyword_research.py`](../../tests/test_distribution_keyword_research.py): Step 1a kill-assumption probe suite.
 
 ### Files Modified:
-- [`orchestrator/attestation_chain.py`](file:///S:/AGI_like/orchestrator/attestation_chain.py): Added `client_id` to `dispatch_admitted_task` and payload reading helpers.
-- [`orchestrator/policy.py`](file:///S:/AGI_like/orchestrator/policy.py): Added `client_id` scoping to `is_path_writable`.
-- [`orchestrator/integrity.py`](file:///S:/AGI_like/orchestrator/integrity.py): Added `client_id` confinement to snapshot, check, and `WorkspaceConfinementGuard`.
-- [`orchestrator/task_runner.py`](file:///S:/AGI_like/orchestrator/task_runner.py): Threaded `client_id` through workspace confinement guard during worker executions.
-- [`tests/tiers.json`](file:///S:/AGI_like/tests/tiers.json): Registered `test_distribution_keyword_research` under `unit` tier (75 → 76 unit suites, 90 → 91 total gate suites).
-- [`docs/ACTIVE_WORK.json`](file:///S:/AGI_like/docs/ACTIVE_WORK.json): Recorded active task `DISTRIBUTION-ENGINE-PHASE1-2026-09-16`.
-- [`docs/CURRENT_STATE.md`](file:///S:/AGI_like/docs/CURRENT_STATE.md): Updated with Step 1a completion and 91/91 gate status.
-- [`.harness/continuity/current.json`](file:///.harness/continuity/current.json): Updated brief revision and state tracking.
+- [`orchestrator/attestation_chain.py`](../../orchestrator/attestation_chain.py): Added `client_id` to `dispatch_admitted_task` and payload reading helpers.
+- [`orchestrator/policy.py`](../../orchestrator/policy.py): Added `client_id` scoping to `is_path_writable`.
+- [`orchestrator/integrity.py`](../../orchestrator/integrity.py): Added `client_id` confinement to snapshot, check, and `WorkspaceConfinementGuard`.
+- [`orchestrator/task_runner.py`](../../orchestrator/task_runner.py): Threaded `client_id` through workspace confinement guard during worker executions.
+- [`tests/tiers.json`](../../tests/tiers.json): Registered `test_distribution_keyword_research` under `unit` tier (75 → 76 unit suites, 90 → 91 total gate suites).
+- [`docs/ACTIVE_WORK.json`](../ACTIVE_WORK.json): Recorded active task `DISTRIBUTION-ENGINE-PHASE1-2026-09-16`.
+- [`docs/CURRENT_STATE.md`](../CURRENT_STATE.md): Updated with Step 1a completion and 91/91 gate status.
+- `.harness/continuity/current.json`: Updated brief revision and state tracking.
 
 ---
 

@@ -1,10 +1,8 @@
 # AGI_like — Cognitive AI Harness
 
-An autonomous AI "employee" designed to measurably improve at one job over time, rather
-than being re-prompted from scratch on every run. Milestone 1 is a research / BI analyst.
+AGI_like runs research and business intelligence missions. A worker gathers evidence, a critic checks it against criteria written before the run, and the harness records results for the next batch.
 
-Full design and rationale: [HARNESS_DESIGN.md](HARNESS_DESIGN.md). Operating rules and
-current project state: [CLAUDE.md](CLAUDE.md).
+See the [design rationale](HARNESS_DESIGN.md), [architecture](docs/CANONICAL_ARCHITECTURE.md) and [current project status](docs/CURRENT_STATE.md).
 
 ## How it works
 

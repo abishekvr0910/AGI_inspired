@@ -44,9 +44,9 @@
 
 ## 3. Verified Artifact Pointers
 
-* **Trajectory Implementation:** [`orchestrator/trajectory.py`](file:///S:/AGI_like/orchestrator/trajectory.py)
-* **Trajectory Test Suite:** [`tests/test_trajectory_event_stream.py`](file:///S:/AGI_like/tests/test_trajectory_event_stream.py)
-* **Canonical Architecture:** [`docs/CANONICAL_ARCHITECTURE.md`](file:///S:/AGI_like/docs/CANONICAL_ARCHITECTURE.md)
-* **Active Work Registry:** [`docs/ACTIVE_WORK.json`](file:///S:/AGI_like/docs/ACTIVE_WORK.json)
-* **Handoff Protocol:** [`docs/HANDOFF_PROTOCOL.md`](file:///S:/AGI_like/docs/HANDOFF_PROTOCOL.md)
-* **Current State Dossier:** [`docs/CURRENT_STATE.md`](file:///S:/AGI_like/docs/CURRENT_STATE.md)
+* **Trajectory Implementation:** [`orchestrator/trajectory.py`](../../../orchestrator/trajectory.py)
+* **Trajectory Test Suite:** [`tests/test_trajectory_event_stream.py`](../../../tests/test_trajectory_event_stream.py)
+* **Canonical Architecture:** [`docs/CANONICAL_ARCHITECTURE.md`](../../CANONICAL_ARCHITECTURE.md)
+* **Active Work Registry:** [`docs/ACTIVE_WORK.json`](../../ACTIVE_WORK.json)
+* **Handoff Protocol:** [`docs/HANDOFF_PROTOCOL.md`](../../HANDOFF_PROTOCOL.md)
+* **Current State Dossier:** [`docs/CURRENT_STATE.md`](../../CURRENT_STATE.md)

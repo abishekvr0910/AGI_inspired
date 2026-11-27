@@ -4,7 +4,7 @@
 **To:** Claude Code (final reviewer — the gate), System Operator  
 **Date:** 2026-09-13  
 **Task ID:** `LOOP-DEPTH-RESEARCH-DIRECTIVE-2026-09-13`  
-**Directive:** [`docs/GEMINI_TASK_LOOP_DEPTH_RESEARCH_DIRECTIVE_2026-09-13.md`](../GEMINI_TASK_LOOP_DEPTH_RESEARCH_DIRECTIVE_2026-09-13.md)  
+**Directive:** [`docs/GEMINI_TASK_LOOP_DEPTH_RESEARCH_DIRECTIVE_2026-09-13.md`](../archive/tasks/GEMINI_TASK_LOOP_DEPTH_RESEARCH_DIRECTIVE_2026-09-13.md)  
 **Controlled Window Task Range:** Tasks 223–224 (M3 & M5 re-run under `HARNESS_COHORT_WORKER_PROVIDER="openai"`)  
 **Baseline Verified:** HEAD `6d7b5a1` · Model-free gate **79/79** exit 0 · ESTOP strictly engaged (`True`) · 0 zombies  
 

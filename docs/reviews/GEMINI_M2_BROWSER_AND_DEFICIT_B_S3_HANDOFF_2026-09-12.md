@@ -28,16 +28,16 @@ In this cycle, we completed both remaining architectural work items identified f
 In Tasks 158 and 173, worker attempts to invoke browser automation tools failed immediately with Chromium exit code 21. Chromium creates Win32 desktop notification windows and named mutexes on startup. When running under the Windows Restricted Token (`S-1-5-12`) in a Job Object with `JOB_OBJECT_UILIMIT_ALL` (`0xFF`), user window creation and desktop hook creation are denied by the kernel, causing Chromium's `ProcessSingleton` initialization to terminate the process.
 
 ### Implementation Details
-- **Module:** [`orchestrator/browser_daemon.py`](file:///S:/AGI_like/orchestrator/browser_daemon.py)
+- **Module:** [`orchestrator/browser_daemon.py`](../../orchestrator/browser_daemon.py)
   - **Auto-Discovery:** Locates Google Chrome or Microsoft Edge binaries via canonical Windows paths (`Program Files`, `Program Files (x86)`, `LocalAppData`).
   - **Headless Mode:** Launches Chromium with `--headless=new`, `--remote-debugging-port=9222`, `--remote-allow-origins=*`, and `--user-data-dir` set to a managed ephemeral directory.
   - **Port Conflict Guard:** Detects whether port 9222 is already responsive. If responsive, reuses the running daemon without spawning duplicate processes; otherwise, launches a daemon and polls `/json/version` up to 10 seconds for readiness.
   - **Model-Free Test Guard:** Checks `AGI_LIVE_EXECUTION_ALLOWED == "0"` to bypass live process spawning during hermetic CI runs while asserting configuration correctness.
   - **Active Process Teardown:** Uses `taskkill /F /T /PID` on context exit to guarantee clean child process termination without zombie processes or locked profile files.
-- **Worker Execution Integration:** [`orchestrator/execution.py`](file:///S:/AGI_like/orchestrator/execution.py)
+- **Worker Execution Integration:** [`orchestrator/execution.py`](../../orchestrator/execution.py)
   - Wraps worker execution in `ActiveBrowserDaemon()` when the task requires browser tools or has `retrieval_profile == "dynamic_browser_required"`.
   - Injects `BROWSER_CDP_URL=http://127.0.0.1:9222` into the worker's environment. Hermes resolves this natively via `browser_tool_cdp.py`.
-- **Test Coverage:** [`tests/test_browser_daemon.py`](file:///S:/AGI_like/tests/test_browser_daemon.py)
+- **Test Coverage:** [`tests/test_browser_daemon.py`](../../tests/test_browser_daemon.py)
   - 11 unit tests covering binary discovery, readiness polling, managed process lifecycle, port reuse, exit code detection, and test bypass.
 
 ---
@@ -48,7 +48,7 @@ In Tasks 158 and 173, worker attempts to invoke browser automation tools failed 
 Deficit B previously required an external immutable UNC share (e.g. NAS with TrueNAS WORM or hardware compliance mode). On local single-machine setups, SMB loopback replication was local-only. Cloud object storage with Object Lock in Compliance Mode provides cryptographically enforced, off-machine WORM compliance with no single-machine hardware dependencies.
 
 ### Implementation Details
-- **Module:** [`orchestrator/s3_audit_replication.py`](file:///S:/AGI_like/orchestrator/s3_audit_replication.py)
+- **Module:** [`orchestrator/s3_audit_replication.py`](../../orchestrator/s3_audit_replication.py)
   - **Configuration:** `S3AuditConfig` dataclass loaded via `load_s3_config_from_env()`. Reads `HARNESS_AUDIT_S3_BUCKET`, `HARNESS_AUDIT_S3_ENDPOINT`, `HARNESS_AUDIT_RETENTION_DAYS` (default 365), `HARNESS_AUDIT_RETENTION_MODE` (default `COMPLIANCE`), and standard AWS credentials.
   - **WORM Trajectory Replication (`replicate_trajectory_s3`):**
     1. Verifies the local trajectory hash-chain before reading.
@@ -63,10 +63,10 @@ Deficit B previously required an external immutable UNC share (e.g. NAS with Tru
     - Confirms corresponding `.trajectory.jsonl` objects exist in the S3 bucket with matching content lengths.
   - **Health & State Inspection (`s3_audit_state`):**
     - Returns structured diagnostic dict including bucket connectivity, tip checkpoint hash, chain height, manifest freshness, and `immutability_guarantee: "s3_object_lock_compliance"`.
-- **Dispatcher Integration:** [`orchestrator/audit_replication.py`](file:///S:/AGI_like/orchestrator/audit_replication.py)
+- **Dispatcher Integration:** [`orchestrator/audit_replication.py`](../../orchestrator/audit_replication.py)
   - `replicate_trajectory()` and `audit_state()` inspect `HARNESS_AUDIT_BACKEND` or `HARNESS_AUDIT_S3_BUCKET`. If set to `"s3"`, requests are seamlessly dispatched to `s3_audit_replication`.
   - Full backward compatibility is preserved for existing filesystem / UNC paths when S3 configuration is absent.
-- **Test Coverage:** [`tests/test_s3_audit_replication.py`](file:///S:/AGI_like/tests/test_s3_audit_replication.py)
+- **Test Coverage:** [`tests/test_s3_audit_replication.py`](../../tests/test_s3_audit_replication.py)
   - 6 hermetic unit tests utilizing `MockS3Client` validating configuration parsing, empty chain genesis, happy-path Object Lock uploads, corruption fail-closed behavior, and full audit state reporting.
 
 ---

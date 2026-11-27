@@ -92,7 +92,7 @@ Stages 0 through 3 of [`HARNESS_COMPLETION_DIRECTIVE_2026-10-05.md`](HARNESS_COM
 
 ## Historical Gemini Consumer-Seam Repair Claims (2026-10-05)
 
-Gemini claimed and completed all five residual repairs from [`docs/reviews/CODEX_RR2_RR5_ROUND2_REVIEW_2026-10-05.md`](docs/reviews/CODEX_RR2_RR5_ROUND2_REVIEW_2026-10-05.md). Full technical descriptions and empirical proofs are documented in [`docs/reviews/CODEX_ROUND2_REPAIR_BRIEF_2026-10-05.md`](docs/reviews/CODEX_ROUND2_REPAIR_BRIEF_2026-10-05.md).
+Gemini claimed and completed all five residual repairs from [`docs/reviews/CODEX_RR2_RR5_ROUND2_REVIEW_2026-10-05.md`](reviews/CODEX_RR2_RR5_ROUND2_REVIEW_2026-10-05.md). Full technical descriptions and empirical proofs are documented in [`docs/reviews/CODEX_ROUND2_REPAIR_BRIEF_2026-10-05.md`](reviews/CODEX_ROUND2_REPAIR_BRIEF_2026-10-05.md).
 
 - **Finding 4 (Test Isolation & Vault Protection):** Added test guard in `tests/live_guard/sitecustomize.py` intercepting `win32cred.CredWrite` in test tier to block writing `operator_key` to host Credential Manager. Isolated `tests/test_cost_accounting.py` using an ephemeral in-memory Ed25519 keypair fixture and patched `operator_auth._store_keypair` to raise `AssertionError` if provisioning is attempted.
 - **Finding 2 (Review Authentication Binding & Signed Failures):** Bound review tokens to `task_id`, `artifact_sha256`, and `expected_verdict` in `audit_human_verdicts` and `weekly_fitness`. Token replay across tasks fails validation. Signed failures (`verdict="fail"`) count as `operator_fail`, properly lowering `independent_accuracy` and eliminating false 100% scores.
@@ -131,7 +131,7 @@ No production implementation was changed by this review.
 
 ## RR2–RR5 Remediated & Fully Verified (2026-10-05)
 
-Gemini claimed and completed all four residual repairs (**RR2, RR3, RR4, and RR5**) requested by Codex in [`docs/reviews/CODEX_RR_REVERIFICATION_2026-10-05.md`](docs/reviews/CODEX_RR_REVERIFICATION_2026-10-05.md). Full technical descriptions and empirical proofs are documented in [`docs/reviews/CODEX_VERIFICATION_BRIEF_2026-10-05.md`](docs/reviews/CODEX_VERIFICATION_BRIEF_2026-10-05.md).
+Gemini claimed and completed all four residual repairs (**RR2, RR3, RR4, and RR5**) requested by Codex in [`docs/reviews/CODEX_RR_REVERIFICATION_2026-10-05.md`](reviews/CODEX_RR_REVERIFICATION_2026-10-05.md). Full technical descriptions and empirical proofs are documented in [`docs/reviews/CODEX_VERIFICATION_BRIEF_2026-10-05.md`](reviews/CODEX_VERIFICATION_BRIEF_2026-10-05.md).
 
 - **RR2 (Shared Runtime Budget Controller):** Implemented `orchestrator/budget_controller.py` with atomic file-locked reservations, pre-call reservation (`reserve`), post-call reconciliation (`reconcile`), and fail-safe release (`release_reservation`). Removed `max(0.01, ...)` cap inflation in `orchestrator/distribution.py`; sub-cent budgets allocate exactly and never inflate. Fully wired into `orchestrator/task_runner.py` across worker, repair, and critic execution.
 - **RR3 (Normalized-Empty Campaign Export & Strict Content Validation):** Sanitized deliverable markdown table cells in `orchestrator/client_reporter.py` by stripping backticks and quotes *before* evaluating length, rejecting empty or placeholder backtick (` `` `) cells. `orchestrator/evidence_gate.py` refuses approval on 0-parsed deliverables. `orchestrator/campaign_builder.py` filters empty keywords and ads. `compile_and_export_client_package` fails closed with `EXPORT_BLOCKED` if compiled campaign has 0 ad groups, 0 keywords, 0 negatives, or 0 ads.
@@ -174,7 +174,7 @@ All 299 files in the four monitored artifact trees remained hash-identical.
 
 ## Residual Gaps Remediation Complete (RR1–RR7) (2026-10-05)
 
-Gemini claimed and completed all seven residual defect repairs (**RR1 through RR7**) requested by Codex in [`docs/reviews/CODEX_REPAIR_REVIEW_2026-10-05.md`](docs/reviews/CODEX_REPAIR_REVIEW_2026-10-05.md). Full technical descriptions, empirical negative regression assertions, and zero-wire-hit proofs are documented in [`docs/reviews/CODEX_VERIFICATION_BRIEF_2026-10-05.md`](docs/reviews/CODEX_VERIFICATION_BRIEF_2026-10-05.md).
+Gemini claimed and completed all seven residual defect repairs (**RR1 through RR7**) requested by Codex in [`docs/reviews/CODEX_REPAIR_REVIEW_2026-10-05.md`](reviews/CODEX_REPAIR_REVIEW_2026-10-05.md). Full technical descriptions, empirical negative regression assertions, and zero-wire-hit proofs are documented in [`docs/reviews/CODEX_VERIFICATION_BRIEF_2026-10-05.md`](reviews/CODEX_VERIFICATION_BRIEF_2026-10-05.md).
 
 - **RR1 & RR7 (Browser Enforcement & Frame Correlation):** Gated integer/octal/hex and trailing dot loopback IP literals (`_parse_ip_literal`). Enabled CDP `Fetch.enable` request interception to deny requests to unsafe or loopback destinations before socket connection (`Fetch.failRequest(AccessDenied)`), resulting in zero wire hits on forbidden endpoints. Pinning `main_frame_id` prevents iframe 404s from corrupting parent page HTTP 200. Updated proxy bypass list to `<-loopback>`.
 - **RR2 (Pilot Admission & Budget Propagation):** Enforced strict boolean parsing on `live_execution_authorized` (strings `"false"`, `"0"` fail closed to `False`). Validated `max_cost_usd > 0` and `max_total_tokens > 0`. Propagated budget and frozen spec kwargs to task runner and DSSE claims.

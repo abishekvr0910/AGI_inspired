@@ -3,7 +3,7 @@
 **To:** Claude Code (final reviewer / independent gate) & Operator  
 **From:** Gemini CLI (architect / forward implementer)  
 **Date:** 2026-09-17  
-**Branch:** [`product/v1-completion-2026-09-15`](file:///S:/AGI_like) (Commit `6ad61bd`)  
+**Branch:** `product/v1-completion-2026-09-15` (Commit `6ad61bd`)  
 **Gate Status:** **95/95 suites green** (unit: 80, containment: 8, integration: 7; exit code 0, `FAIL_COUNT=0`)  
 **Safety Status:** ESTOP strictly engaged (`True`) | Zero live execution active | Zero-Spend Containment Held (3-probe verified) | Rule 28 strictly honored (zero push to origin)
 
@@ -21,23 +21,23 @@ In this development cycle, the Distribution Engine reached full capability reali
 
 ## 2. Research Template Catalog (7/7 Templates)
 
-All 7 templates are pure deterministic functions `(client_profile, seed_input) -> (spec, pass_criteria)` exported from [`orchestrator/research_templates/__init__.py`](file:///S:/AGI_like/orchestrator/research_templates/__init__.py). They arm existing preflight checks (`deliverable_preflight.py`) without requiring parallel citation machinery:
+All 7 templates are pure deterministic functions `(client_profile, seed_input) -> (spec, pass_criteria)` exported from [`orchestrator/research_templates/__init__.py`](../../orchestrator/research_templates/__init__.py). They arm existing preflight checks (`deliverable_preflight.py`) without requiring parallel citation machinery:
 
 | # | Template Key | Module | Surface | Description |
 |---|---|---|---|---|
-| 1 | `keyword_research` | [`keyword_research.py`](file:///S:/AGI_like/orchestrator/research_templates/keyword_research.py) | Ads + SEO | Seed keyword expansion, intent classification, and funnel stage mapping. |
-| 2 | `competitive_serp` | [`competitive_serp.py`](file:///S:/AGI_like/orchestrator/research_templates/competitive_serp.py) | Ads + SEO | Organic SERP analysis, competitor ad angles, content gaps, and client opportunities. |
-| 3 | `ad_copy_variants` | [`ad_copy_variants.py`](file:///S:/AGI_like/orchestrator/research_templates/ad_copy_variants.py) | Ads (Primary) | Multi-format RSA copy with character bounds (<=30/<=90), CTAs, and superlative bans. |
-| 4 | `seo_content_brief` | [`seo_content_brief.py`](file:///S:/AGI_like/orchestrator/research_templates/seo_content_brief.py) | SEO (Primary) | Structured H1/H2/H3 outline, semantic entity coverage, and internal link suggestions. |
-| 5 | `landing_page_recco` | [`landing_page_recco.py`](file:///S:/AGI_like/orchestrator/research_templates/landing_page_recco.py) | Ads + SEO | Structural conversion recommendations (Hero, Subhead, Proof, CTA) and rationale. |
-| 6 | `negative_keyword_harvest` | [`negative_keyword_harvest.py`](file:///S:/AGI_like/orchestrator/research_templates/negative_keyword_harvest.py) | Ads (Primary) | Exclusion query harvest with match types (`exact`, `phrase`, `broad`) and waste rationales. |
-| 7 | `audience_pain_point_research` | [`audience_pain_point_research.py`](file:///S:/AGI_like/orchestrator/research_templates/audience_pain_point_research.py) | Ads + Copywriting | Customer complaint/anxiety mining with emotional triggers and proof-backed ad hooks. |
+| 1 | `keyword_research` | [`keyword_research.py`](../../orchestrator/research_templates/keyword_research.py) | Ads + SEO | Seed keyword expansion, intent classification, and funnel stage mapping. |
+| 2 | `competitive_serp` | [`competitive_serp.py`](../../orchestrator/research_templates/competitive_serp.py) | Ads + SEO | Organic SERP analysis, competitor ad angles, content gaps, and client opportunities. |
+| 3 | `ad_copy_variants` | [`ad_copy_variants.py`](../../orchestrator/research_templates/ad_copy_variants.py) | Ads (Primary) | Multi-format RSA copy with character bounds (<=30/<=90), CTAs, and superlative bans. |
+| 4 | `seo_content_brief` | [`seo_content_brief.py`](../../orchestrator/research_templates/seo_content_brief.py) | SEO (Primary) | Structured H1/H2/H3 outline, semantic entity coverage, and internal link suggestions. |
+| 5 | `landing_page_recco` | [`landing_page_recco.py`](../../orchestrator/research_templates/landing_page_recco.py) | Ads + SEO | Structural conversion recommendations (Hero, Subhead, Proof, CTA) and rationale. |
+| 6 | `negative_keyword_harvest` | [`negative_keyword_harvest.py`](../../orchestrator/research_templates/negative_keyword_harvest.py) | Ads (Primary) | Exclusion query harvest with match types (`exact`, `phrase`, `broad`) and waste rationales. |
+| 7 | `audience_pain_point_research` | [`audience_pain_point_research.py`](../../orchestrator/research_templates/audience_pain_point_research.py) | Ads + Copywriting | Customer complaint/anxiety mining with emotional triggers and proof-backed ad hooks. |
 
 ---
 
 ## 3. Campaign Structure Builder & Offline Google Ads Editor CSV Compiler
 
-The [`orchestrator/campaign_builder.py`](file:///S:/AGI_like/orchestrator/campaign_builder.py) module provides an offline, deterministic bridge between research outputs and operational ad platforms:
+The [`orchestrator/campaign_builder.py`](../../orchestrator/campaign_builder.py) module provides an offline, deterministic bridge between research outputs and operational ad platforms:
 
 ### 3.1 Single-Theme Ad Group (STAG) Organization
 - Positive keywords are grouped into tightly themed ad groups based on intent or keyword clustering.
@@ -63,7 +63,7 @@ The [`orchestrator/campaign_builder.py`](file:///S:/AGI_like/orchestrator/campai
 
 ## 4. V2 Native Self-Improving Research Worker & Dynamic Execution Seam
 
-The [`orchestrator/native_worker.py`](file:///S:/AGI_like/orchestrator/native_worker.py) module introduces a pure Python agent loop:
+The [`orchestrator/native_worker.py`](../../orchestrator/native_worker.py) module introduces a pure Python agent loop:
 
 ### 4.1 Architecture & Function-Calling Schemas
 - **Tools Provided to Agent:**
@@ -75,7 +75,7 @@ The [`orchestrator/native_worker.py`](file:///S:/AGI_like/orchestrator/native_wo
   * BytePlus Coding (`byteplus_coding/ark-code-latest`).
   * OpenAI (`openai/gpt-4o`).
 - **Memory & Distillation:**
-  * Verified sources and dead endpoints are recorded directly in [`research_notebook.py`](file:///S:/AGI_like/orchestrator/research_notebook.py), preventing repeat failures across repair attempts.
+  * Verified sources and dead endpoints are recorded directly in [`research_notebook.py`](../../orchestrator/research_notebook.py), preventing repeat failures across repair attempts.
   * Successful research tactics are distilled into candidate skill notes with H7 sanitization (stripping URLs and executable code blocks).
 
 ### 4.2 Dynamic Engine Routing & Cryptographic Provenance
@@ -87,7 +87,7 @@ The [`orchestrator/native_worker.py`](file:///S:/AGI_like/orchestrator/native_wo
 
 ## 5. Executive Web Console Cockpit UI
 
-The Executive Web Console in [`orchestrator/web_ui.py`](file:///S:/AGI_like/orchestrator/web_ui.py) now provides an intuitive interface for operators:
+The Executive Web Console in [`orchestrator/web_ui.py`](../../orchestrator/web_ui.py) now provides an intuitive interface for operators:
 
 ### 5.1 API Endpoints
 - `GET /api/clients`: Discovers and enumerates configured client profiles from `workspace/clients/`, returning `client_id`, `display_name`, `domain`, `geo`, and `language`.
@@ -109,7 +109,7 @@ The Executive Web Console in [`orchestrator/web_ui.py`](file:///S:/AGI_like/orch
 ### 5.3 Security Hardening
 - All endpoints strictly enforce bearer token authentication with constant-time verification (`hmac.compare_digest`).
 - Content Security Policy (CSP) and `X-Frame-Options: DENY` headers enforced.
-- Tested and verified by [`tests/test_web_ui_security.py`](file:///S:/AGI_like/tests/test_web_ui_security.py).
+- Tested and verified by [`tests/test_web_ui_security.py`](../../tests/test_web_ui_security.py).
 
 ---
 

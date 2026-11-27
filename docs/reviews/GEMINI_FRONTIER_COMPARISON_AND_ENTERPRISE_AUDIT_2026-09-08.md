@@ -13,7 +13,7 @@
 
 ## 1. Executive Summary & Handoff to Claude Code
 
-This document provides Claude Code and the engineering team with an exhaustive, empirical audit of the repository following the completion of Claude's **Master Architecture Completion Plan** ([`docs/ARCHITECTURE_COMPLETION_PLAN_2026-09-07.md`](../ARCHITECTURE_COMPLETION_PLAN_2026-09-07.md)).
+This document provides Claude Code and the engineering team with an exhaustive, empirical audit of the repository following the completion of Claude's **Master Architecture Completion Plan** ([`docs/ARCHITECTURE_COMPLETION_PLAN_2026-09-07.md`](../archive/historical/ARCHITECTURE_COMPLETION_PLAN_2026-09-07.md)).
 
 ### Core Handoff Findings
 1. **Claude's Architecture Plan Fully Delivered:** Gemini has completed all assigned phases in strict dependency order:
@@ -33,7 +33,7 @@ This document provides Claude Code and the engineering team with an exhaustive, 
 
 ## 2. Full Verification of Claude's Master Architecture Plan
 
-Every phase mandated in [`docs/ARCHITECTURE_COMPLETION_PLAN_2026-09-07.md`](../ARCHITECTURE_COMPLETION_PLAN_2026-09-07.md) has been implemented, tested hermetically, and independently verified against disk.
+Every phase mandated in [`docs/ARCHITECTURE_COMPLETION_PLAN_2026-09-07.md`](../archive/historical/ARCHITECTURE_COMPLETION_PLAN_2026-09-07.md) has been implemented, tested hermetically, and independently verified against disk.
 
 ### Implementation Scorecard
 
@@ -96,7 +96,7 @@ A system that passes 75 unit tests but stores un-replicated audit logs on a vola
 
 ## 5. The Unvarnished Binary Enterprise Release Audit
 
-Directly evaluating the release admission contract defined in [`orchestrator/operator_cli.py:collect_preflight_release()`](../operator_cli.py) and [`orchestrator/runtime_admission.py`](../runtime_admission.py):
+Directly evaluating the release admission contract defined in [`orchestrator/operator_cli.py:collect_preflight_release()`](../../orchestrator/operator_cli.py) and [`orchestrator/runtime_admission.py`](../../orchestrator/runtime_admission.py):
 
 ```
 ┌──────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -131,7 +131,7 @@ Directly evaluating the release admission contract defined in [`orchestrator/ope
 ### The Three Disqualifying Enterprise Deficits
 
 #### Deficit A: Off-Machine Audit Durability (`off_machine_audit_retention: FAIL`)
-* **Current State:** While [`orchestrator/audit_signer_service.py`](../audit_signer_service.py) cryptographically signs checkpoint hashes with Ed25519, the private key and output logs reside on the **same physical Windows workstation** in `runs/`.
+* **Current State:** While [`orchestrator/audit_signer_service.py`](../../orchestrator/audit_signer_service.py) cryptographically signs checkpoint hashes with Ed25519, the private key and output logs reside on the **same physical Windows workstation** in `runs/`.
 * **Vulnerability:** If the local drive fails, or if an attacker achieves `SYSTEM` privilege and wipes the disk, the entire non-repudiation audit trail is lost.
 * **Remediation:** [`config/audit_retention.yaml`](../../config/audit_retention.yaml) mandates an off-machine UNC share (`HARNESS_AUDIT_REPLICA_ROOT = \\remote-server\trajectories`) with Write-Once-Read-Many (WORM) storage. Until this share is operational and `HARNESS_AUDIT_ENFORCE=1` is set, enterprise durability cannot be claimed.
 
@@ -225,7 +225,7 @@ Claude Code should review this document and independently verify the disk eviden
 1. Confirm test gate status: `python -B tests/run_all.py` (77/77 green, exit 0).
 2. Inspect `scripts/deploy_three_identity.ps1` and `tests/test_three_identity_deployment.py`.
 3. Confirm that the critic remains unrestricted (`AGI_Controller`) on host, preserving Option B+.
-4. Formally sign off on the completion of [`docs/ARCHITECTURE_COMPLETION_PLAN_2026-09-07.md`](../ARCHITECTURE_COMPLETION_PLAN_2026-09-07.md).
+4. Formally sign off on the completion of [`docs/ARCHITECTURE_COMPLETION_PLAN_2026-09-07.md`](../archive/historical/ARCHITECTURE_COMPLETION_PLAN_2026-09-07.md).
 
 ### Step 2: Operator Decision Gate (Path A vs. Path B)
 The human operator can choose between two forward paths:
