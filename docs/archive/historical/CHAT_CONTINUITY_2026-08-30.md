@@ -48,5 +48,5 @@
 * **Trajectory Test Suite:** [`tests/test_trajectory_event_stream.py`](../../../tests/test_trajectory_event_stream.py)
 * **Canonical Architecture:** [`docs/CANONICAL_ARCHITECTURE.md`](../../CANONICAL_ARCHITECTURE.md)
 * **Active Work Registry:** [`docs/ACTIVE_WORK.json`](../../ACTIVE_WORK.json)
-* **Handoff Protocol:** [`docs/HANDOFF_PROTOCOL.md`](../../HANDOFF_PROTOCOL.md)
+* **Handoff Protocol:** `docs/HANDOFF_PROTOCOL.md`
 * **Current State Dossier:** [`docs/CURRENT_STATE.md`](../../CURRENT_STATE.md)
