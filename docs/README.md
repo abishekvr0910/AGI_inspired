@@ -8,7 +8,7 @@ acceptance matrix, agent roles and operator-only release/pilot boundaries.
 It is the single active completion directive; the
 [Product Completion Plan](PRODUCT_COMPLETION_PLAN_2026-10-04.md) retains detailed
 P0-A through P1-G requirements and historical implementation records.
-The [Codex Product Review](reviews/CODEX_PRODUCT_REVIEW_2026-10-04.md) records
+The Codex Product Review records
 the independently measured baseline and current delivery gaps. These documents
 supersede earlier readiness ratings and next-action suggestions, not AGENTS.md
 or the existing safety/ownership rules.
@@ -32,7 +32,7 @@ These 8 documents are the authoritative references governing the current codebas
 | [**`HARDENING.md`**](HARDENING.md) | **Defense-in-Depth Registry (F1–F135).** Complete catalog of hardened invariants, bug fixes, and regression test guards protecting the harness. |
 | [**`OPERATOR_CLI.md`**](OPERATOR_CLI.md) | **Operator Command Reference.** Usage guide for CLI tools (`batch_runner.py`, `spotcheck.py`, `scorecard.py`, `web_ui.py`, `distribution.py`). |
 | [**`VALIDATION.md`**](VALIDATION.md) | **Verification & Test Protocols.** Test tier definitions (`unit`, `containment`, `integration`), test runner procedures, and cohort validation methodology. |
-| [**`HANDOFF_PROTOCOL.md`**](HANDOFF_PROTOCOL.md) | **Multi-Agent Coordination Rules.** Strict standards for shift changes, adversarial peer reviews, and verifiable evidence generation. |
+| **`HANDOFF_PROTOCOL.md`** | **Multi-Agent Coordination Rules.** Strict standards for shift changes, adversarial peer reviews, and verifiable evidence generation. |
 
 ---
 

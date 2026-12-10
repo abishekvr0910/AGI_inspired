@@ -68,3 +68,13 @@ __pycache__/
 Thumbs.db
 desktop.ini
 clawwork
+
+# AI-assistant instructions and agent handoffs stay local; never publish them.
+CODEX.md
+GEMINI.md
+HANDOVER.md
+.codex/
+.gemini/
+.cursor/
+.opencode/
+.cursorrules

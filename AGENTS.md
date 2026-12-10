@@ -27,6 +27,6 @@ Before performing any action, reading deep history, or modifying files:
 * **Canonical Current State:** [`docs/CURRENT_STATE.md`](docs/CURRENT_STATE.md)
 * **Canonical Architecture:** [`docs/CANONICAL_ARCHITECTURE.md`](docs/CANONICAL_ARCHITECTURE.md)
 * **Enterprise Readiness:** [`docs/SECURITY_BLUEPRINT_2026-09-04.md`](docs/SECURITY_BLUEPRINT_2026-09-04.md)
-* **Handoff Protocol:** [`docs/HANDOFF_PROTOCOL.md`](docs/HANDOFF_PROTOCOL.md)
+* **Handoff Protocol:** `docs/HANDOFF_PROTOCOL.md`
 * **Incident & Fix Registries:** [`docs/INCIDENTS.md`](docs/INCIDENTS.md), [`docs/HARDENING.md`](docs/HARDENING.md)
 * **Chat Continuity (Archived):** [`docs/archive/historical/CHAT_CONTINUITY_2026-08-30.md`](docs/archive/historical/CHAT_CONTINUITY_2026-08-30.md)
