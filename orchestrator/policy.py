@@ -49,7 +49,11 @@ def validate_trigger(trigger) -> None:
 # ── workspace confinement (F13, pairs with H9's fs-guard) ─────────────────────
 def writable_roots(pol: dict | None = None) -> list[Path]:
     pol = pol or load()
-    return [Path(p) for p in pol["workspace_confinement"]["writes_allowed_under"]]
+    roots = []
+    for p in pol["workspace_confinement"]["writes_allowed_under"]:
+        path = Path(p)
+        roots.append(path if path.is_absolute() else ROOT / path)
+    return roots
 
 
 def is_path_writable(path, pol: dict | None = None, task_id: int | str | None = None, client_id: str | None = None) -> bool:

@@ -1,0 +1,10 @@
+AGI_like
+Copyright 2026 AGI_like Contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-Party Attributions & Design Influences:
+- Concepts for iterative experiment loops and autonomous hypothesis evaluation
+  include inspiration from Andrej Karpathy's `autoresearch` (MIT License).
+  Where applicable, third-party open-source packages listed in
+  `scripts/requirements.txt` remain subject to their respective licenses.
