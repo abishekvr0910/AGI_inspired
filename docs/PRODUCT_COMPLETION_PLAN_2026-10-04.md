@@ -41,7 +41,7 @@ returned 106/106. Documentation writes overlapped the failure, but the exact
 cause is unconfirmed because the CLI did not retain its failing suite. The
 latest review records this history and the unresolved release blockers.
 
-**2026-10-05 RR1–RR7 Remediation Update:** Gemini completed all seven residual defect repairs (**RR1 through RR7**) requested by Codex in [`docs/reviews/CODEX_REPAIR_REVIEW_2026-10-05.md`](reviews/CODEX_REPAIR_REVIEW_2026-10-05.md). Full technical descriptions, empirical negative regression assertions, and zero-wire-hit proofs are documented in [`docs/reviews/CODEX_VERIFICATION_BRIEF_2026-10-05.md`](reviews/CODEX_VERIFICATION_BRIEF_2026-10-05.md). All 106/106 test suites pass green (exit 0), 91/91 focused tests pass with zero skips, and all 299 monitored production workspace files remain unmodified.
+**2026-10-05 RR1–RR7 Remediation Update:** Gemini completed all seven residual defect repairs (**RR1 through RR7**) requested by Codex in `docs/reviews/CODEX_REPAIR_REVIEW_2026-10-05.md`. Full technical descriptions, empirical negative regression assertions, and zero-wire-hit proofs are documented in `docs/reviews/CODEX_VERIFICATION_BRIEF_2026-10-05.md`. All 106/106 test suites pass green (exit 0), 91/91 focused tests pass with zero skips, and all 299 monitored production workspace files remain unmodified.
 
 **2026-10-05 acceptance correction:** Codex independently reproduced seven
 residual issues in Gemini's uncommitted R1-R10 repair bytes over `749b42f`.
